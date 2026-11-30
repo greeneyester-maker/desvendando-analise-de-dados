@@ -75,7 +75,7 @@ export function ChapterView({
   }
 
   return (
-    <article className="pb-10">
+    <article className="min-w-0 pb-10">
       <ChapterHeader chapter={chapter} />
       <div
         className="mt-8 space-y-6"
@@ -344,15 +344,17 @@ function PrevNext({
       {prev ? (
         <Button
           variant="outline"
-          className="h-auto justify-start gap-3 px-4 py-4 text-left"
+          className="h-auto w-full min-w-0 justify-start gap-3 overflow-hidden whitespace-normal px-4 py-4 text-left"
           onClick={() => onNavigate(prev.id)}
         >
           <ArrowLeft className="h-4 w-4 shrink-0" />
-          <span className="min-w-0">
+          <span className="min-w-0 flex-1">
             <span className="block text-xs font-medium text-muted-foreground">
-              {prev.label} — anterior
+              {prev.label} - anterior
             </span>
-            <span className="block truncate font-bold">{prev.title}</span>
+            <span className="block line-clamp-2 font-bold leading-snug">
+              {prev.title}
+            </span>
           </span>
         </Button>
       ) : (
@@ -361,14 +363,16 @@ function PrevNext({
       {next && (
         <Button
           variant="outline"
-          className="h-auto justify-end gap-3 px-4 py-4 text-right sm:col-start-2"
+          className="h-auto w-full min-w-0 justify-between gap-3 overflow-hidden whitespace-normal px-4 py-4 text-left sm:col-start-2 sm:justify-end sm:text-right"
           onClick={() => onNavigate(next.id)}
         >
-          <span className="min-w-0">
+          <span className="min-w-0 flex-1">
             <span className="block text-xs font-medium text-muted-foreground">
-              {next.label} — próxima
+              {next.label} - próxima
             </span>
-            <span className="block truncate font-bold">{next.title}</span>
+            <span className="block line-clamp-2 font-bold leading-snug">
+              {next.title}
+            </span>
           </span>
           <ArrowRight className="h-4 w-4 shrink-0" />
         </Button>
