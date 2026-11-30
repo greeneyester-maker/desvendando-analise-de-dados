@@ -215,7 +215,12 @@ function BlockRenderer({
       if (block.level >= 3) {
         return (
           <h3 id={block.id} className="scroll-mt-24 pt-2 text-[1.15em] font-bold">
-            <RichText text={block.text} glossary={glossary} onOpenGlossary={onOpenGlossary} />
+            <RichText
+              text={block.text}
+              glossary={glossary}
+              onOpenGlossary={onOpenGlossary}
+              boldLead={false}
+            />
           </h3>
         );
       }
@@ -224,7 +229,12 @@ function BlockRenderer({
           id={block.id}
           className="scroll-mt-24 border-t border-border pt-5 text-[1.35em] font-extrabold tracking-tight first:border-t-0 first:pt-0"
         >
-          <RichText text={block.text} glossary={glossary} onOpenGlossary={onOpenGlossary} />
+          <RichText
+            text={block.text}
+            glossary={glossary}
+            onOpenGlossary={onOpenGlossary}
+            boldLead={false}
+          />
         </h2>
       );
     case "paragraph":
@@ -239,7 +249,12 @@ function BlockRenderer({
           id={block.id}
           className="scroll-mt-24 rounded-lg border-l-4 border-l-primary bg-accent/60 px-5 py-4 text-[1.05em] font-semibold"
         >
-          <RichText text={block.text} glossary={glossary} onOpenGlossary={onOpenGlossary} />
+          <RichText
+            text={block.text}
+            glossary={glossary}
+            onOpenGlossary={onOpenGlossary}
+            boldLead={false}
+          />
         </blockquote>
       );
     case "list":
