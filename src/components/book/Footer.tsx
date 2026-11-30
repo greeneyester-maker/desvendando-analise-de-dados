@@ -1,0 +1,27 @@
+import { ExternalLink } from "lucide-react";
+
+const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/#perfil";
+
+export function Footer() {
+  return (
+    <footer className="mt-10 border-t border-border py-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-sm font-bold">Desvendando o Mundo da Análise de Dados</p>
+          <p className="text-xs text-muted-foreground">
+            José Cabral · São Paulo, 2026 · Edição digital interativa — leitura completa na web.
+          </p>
+        </div>
+        <a
+          href={PORTFOLIO_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
+        >
+          Portfólio profissional do autor
+          <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+      </div>
+    </footer>
+  );
+}

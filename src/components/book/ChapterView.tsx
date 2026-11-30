@@ -1,0 +1,378 @@
+﻿import { ArrowLeft, ArrowRight, BookOpenCheck, Check, Circle, Clock3, FileText, HeartHandshake, Lock, Star } from "lucide-react";
+import { useState } from "react";
+import type { BookBlock, Chapter, GlossaryEntry } from "@/data/types";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { RichText } from "./RichText";
+import { BoxCard } from "./BoxCard";
+import { GlossaryPage } from "./GlossaryPage";
+import { SupportCard } from "./SupportCard";
+import { FigureCard } from "./FigureCard";
+import { BookFigure } from "./BookFigure";
+import { FIGURE_SOURCES } from "@/data/figures";
+import { PixModal } from "./PixModal";
+import { cn } from "@/lib/utils";
+import { isChapterLocked } from "@/lib/pix";
+
+interface ChapterViewProps {
+  chapter: Chapter;
+  glossary: GlossaryEntry[];
+  checked: Record<string, boolean>;
+  onToggleCheck: (id: string, value: boolean) => void;
+  onOpenGlossary: (term: string) => void;
+  prev: Chapter | null;
+  next: Chapter | null;
+  onNavigate: (chapterId: string) => void;
+  focusTerm?: string;
+  isRead: boolean;
+  onToggleRead: (chapterId: string) => void;
+}
+
+export function ChapterView({
+  chapter,
+  glossary,
+  checked,
+  onToggleCheck,
+  onOpenGlossary,
+  prev,
+  next,
+  onNavigate,
+  focusTerm,
+  isRead,
+  onToggleRead,
+}: ChapterViewProps) {
+  const [pixOpen, setPixOpen] = useState(false);
+
+  if (chapter.kind === "glossario") {
+    return <GlossaryPage glossary={glossary} focusTerm={focusTerm} />;
+  }
+
+  if (chapter.kind === "autor") {
+    return <AuthorPage chapter={chapter} glossary={glossary} onOpenGlossary={onOpenGlossary} />;
+  }
+
+  if (isChapterLocked(chapter.number)) {
+    return (
+      <article className="pb-10">
+        <ChapterHeader chapter={chapter} />
+        <div className="mt-10 rounded-lg border border-border bg-card p-8 text-center">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent text-accent-foreground">
+            <Lock className="h-5 w-5" />
+          </span>
+          <h2 className="mt-4 text-lg font-bold">Este capítulo faz parte da edição apoiada</h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
+            Para liberar {chapter.label} e os demais capítulos, escolha qualquer valor de apoio
+            via Pix e receba o código de acesso.
+          </p>
+          <Button className="mt-5 gap-2" onClick={() => setPixOpen(true)}>
+            <HeartHandshake className="h-4 w-4" />
+            Apoiar e desbloquear
+          </Button>
+        </div>
+        <PixModal open={pixOpen} onClose={() => setPixOpen(false)} />
+      </article>
+    );
+  }
+
+  return (
+    <article className="pb-10">
+      <ChapterHeader chapter={chapter} />
+      <div
+        className="mt-8 space-y-6"
+        style={{ fontSize: "var(--reading-size)", lineHeight: "var(--reading-leading)" }}
+      >
+        {chapter.blocks.map((bl) => (
+          <BlockRenderer
+            key={bl.id}
+            block={bl}
+            glossary={glossary}
+            checked={checked}
+            onToggleCheck={onToggleCheck}
+            onOpenGlossary={onOpenGlossary}
+          />
+        ))}
+      </div>
+      {chapter.notes.length > 0 && <NotesBlock chapter={chapter} />}
+      <ReadToggle
+        isRead={isRead}
+        label={chapter.label}
+        onToggle={() => onToggleRead(chapter.id)}
+      />
+      <SupportCard onSupport={() => setPixOpen(true)} chapterLabel={chapter.label} />
+      <PrevNext prev={prev} next={next} onNavigate={onNavigate} />
+      <PixModal open={pixOpen} onClose={() => setPixOpen(false)} />
+    </article>
+  );
+}
+
+/** Adapta um bloco figure do livro ao componente BookFigure (com lightbox). */
+function BookFigureWrapper({
+  id,
+  file,
+  caption,
+  alt,
+}: {
+  id: string;
+  file: string;
+  caption: string;
+  alt: string;
+}) {
+  const src = FIGURE_SOURCES[file] ?? "";
+  const dash = caption.indexOf(" — ");
+  const number = dash >= 0 ? caption.slice(0, dash) : "Figura";
+  const title = dash >= 0 ? caption.slice(dash + 3) : caption;
+  return (
+    <BookFigure
+      id={id}
+      number={number}
+      title={title.length > 90 ? title.slice(0, 90) + "…" : title}
+      src={src}
+      caption={title}
+      alt={alt}
+    />
+  );
+}
+
+/** Alternância manual Lido / Não lido no rodapé do capítulo. */
+function ReadToggle({
+  isRead,
+  label,
+  onToggle,
+}: {
+  isRead: boolean;
+  label: string;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      className={cn(
+        "mt-12 inline-flex items-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold transition-colors",
+        isRead
+          ? "border-primary/40 bg-primary/5 text-primary hover:bg-primary/10"
+          : "border-border text-muted-foreground hover:bg-secondary hover:text-foreground",
+      )}
+    >
+      {isRead ? <Check className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
+      {isRead ? `${label} marcado como lido` : `Marcar ${label} como lido`}
+    </button>
+  );
+}
+
+function ChapterHeader({ chapter }: { chapter: Chapter }) {
+  return (
+    <header className="border-b border-border pb-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge variant="accent">
+          <BookOpenCheck className="h-3.5 w-3.5" />
+          {chapter.label}
+        </Badge>
+        {chapter.tagline && (
+          <Badge variant="outline" className="font-medium normal-case">
+            {chapter.tagline}
+          </Badge>
+        )}
+      </div>
+      <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        {chapter.title}
+      </h1>
+      <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-medium text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5">
+          <Clock3 className="h-3.5 w-3.5" />
+          {chapter.readingMinutes} min de leitura
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <FileText className="h-3.5 w-3.5" />
+          {chapter.wordCount.toLocaleString("pt-BR")} palavras
+        </span>
+        {chapter.notes.length > 0 && (
+          <span className="inline-flex items-center gap-1.5">
+            <Star className="h-3.5 w-3.5" />
+            {chapter.notes.length} termos explicados
+          </span>
+        )}
+      </div>
+    </header>
+  );
+}
+
+function BlockRenderer({
+  block,
+  glossary,
+  checked,
+  onToggleCheck,
+  onOpenGlossary,
+}: {
+  block: BookBlock;
+  glossary: GlossaryEntry[];
+  checked: Record<string, boolean>;
+  onToggleCheck: (id: string, value: boolean) => void;
+  onOpenGlossary: (term: string) => void;
+}) {
+  switch (block.type) {
+    case "heading":
+      if (block.level >= 3) {
+        return (
+          <h3 id={block.id} className="scroll-mt-24 pt-2 text-[1.15em] font-bold">
+            <RichText text={block.text} glossary={glossary} onOpenGlossary={onOpenGlossary} />
+          </h3>
+        );
+      }
+      return (
+        <h2
+          id={block.id}
+          className="scroll-mt-24 border-t border-border pt-5 text-[1.35em] font-extrabold tracking-tight first:border-t-0 first:pt-0"
+        >
+          <RichText text={block.text} glossary={glossary} onOpenGlossary={onOpenGlossary} />
+        </h2>
+      );
+    case "paragraph":
+      return (
+        <p id={block.id} className="scroll-mt-24">
+          <RichText text={block.text} glossary={glossary} onOpenGlossary={onOpenGlossary} />
+        </p>
+      );
+    case "quote":
+      return (
+        <blockquote
+          id={block.id}
+          className="scroll-mt-24 rounded-lg border-l-4 border-l-primary bg-accent/60 px-5 py-4 text-[1.05em] font-semibold"
+        >
+          <RichText text={block.text} glossary={glossary} onOpenGlossary={onOpenGlossary} />
+        </blockquote>
+      );
+    case "list":
+      return (
+        <ul id={block.id} className="scroll-mt-24 space-y-2 pl-1">
+          {block.items.map((item, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+              <span>
+                <RichText text={item} glossary={glossary} onOpenGlossary={onOpenGlossary} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      );
+    case "box":
+      return (
+        <BoxCard
+          block={block}
+          glossary={glossary}
+          checked={checked}
+          onToggleCheck={onToggleCheck}
+          onOpenGlossary={onOpenGlossary}
+        />
+      );
+    case "figure":
+      return (
+        <BookFigureWrapper
+          id={block.id}
+          file={block.file}
+          caption={block.caption}
+          alt={block.alt}
+        />
+      );
+  }
+}
+
+function NotesBlock({ chapter }: { chapter: Chapter }) {
+  return (
+    <section className="mt-12 rounded-lg border border-dashed border-border bg-muted/30 p-5">
+      <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-muted-foreground">
+        Notas de rodapé — {chapter.label}
+      </h3>
+      <dl className="space-y-2 text-[0.85em]" style={{ fontSize: "calc(var(--reading-size) * 0.85)" }}>
+        {chapter.notes.map((n, i) => (
+          <div key={i} className="flex gap-2">
+            <dt className="font-semibold text-primary">{n.term}:</dt>
+            <dd className="text-muted-foreground">{n.definition}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-3 text-xs text-muted-foreground">
+        Os termos marcados com asterisco no texto também podem ser consultados por tooltip e no{" "}
+        <span className="font-semibold text-primary">Glossário completo</span>.
+      </p>
+    </section>
+  );
+}
+
+function AuthorPage({
+  chapter,
+  glossary,
+  onOpenGlossary,
+}: {
+  chapter: Chapter;
+  glossary: GlossaryEntry[];
+  onOpenGlossary: (term: string) => void;
+}) {
+  return (
+    <article className="pb-10">
+      <ChapterHeader chapter={chapter} />
+      <div
+        className="mt-8 space-y-6"
+        style={{ fontSize: "var(--reading-size)", lineHeight: "var(--reading-leading)" }}
+      >
+        {chapter.blocks.map((bl) => (
+          <BlockRenderer
+            key={bl.id}
+            block={bl}
+            glossary={glossary}
+            checked={{}}
+            onToggleCheck={() => {}}
+            onOpenGlossary={onOpenGlossary}
+          />
+        ))}
+      </div>
+    </article>
+  );
+}
+
+function PrevNext({
+  prev,
+  next,
+  onNavigate,
+}: {
+  prev: Chapter | null;
+  next: Chapter | null;
+  onNavigate: (chapterId: string) => void;
+}) {
+  return (
+    <nav className="mt-14 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
+      {prev ? (
+        <Button
+          variant="outline"
+          className="h-auto justify-start gap-3 px-4 py-4 text-left"
+          onClick={() => onNavigate(prev.id)}
+        >
+          <ArrowLeft className="h-4 w-4 shrink-0" />
+          <span className="min-w-0">
+            <span className="block text-xs font-medium text-muted-foreground">
+              {prev.label} — anterior
+            </span>
+            <span className="block truncate font-bold">{prev.title}</span>
+          </span>
+        </Button>
+      ) : (
+        <div />
+      )}
+      {next && (
+        <Button
+          variant="outline"
+          className="h-auto justify-end gap-3 px-4 py-4 text-right sm:col-start-2"
+          onClick={() => onNavigate(next.id)}
+        >
+          <span className="min-w-0">
+            <span className="block text-xs font-medium text-muted-foreground">
+              {next.label} — próxima
+            </span>
+            <span className="block truncate font-bold">{next.title}</span>
+          </span>
+          <ArrowRight className="h-4 w-4 shrink-0" />
+        </Button>
+      )}
+    </nav>
+  );
+}

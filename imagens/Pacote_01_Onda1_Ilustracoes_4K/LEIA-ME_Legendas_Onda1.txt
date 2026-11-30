@@ -1,0 +1,37 @@
+GUIA DE INSERÇÃO E LEGENDAS — ONDA 1 (V4 — 4K UHD & RIGOR TÉCNICO AUDITADO)
+Identidade: Verde Esmeralda (#096849) | Resolução: 4K (~4300 px largura, 280 DPI) + SVG Vetorial
+
+1. fig-02-01-cinco-tipos-graficos.png / .svg
+   - Capítulo 2 — Seção "A Linguagem dos Gráficos: Escolha com Propósito"
+   - Ajuste técnico: Histograma com intervalos exatos de 10 unidades alinhados aos marcadores do eixo X.
+   - Legenda: Figura 2.1 — Os cinco propósitos fundamentais da visualização de dados.
+
+2. fig-02-02-pizza-vs-barras.png / .svg
+   - Capítulo 2 — Logo após o quadro "Caso Ilustrativo (O Dilema do Gráfico de Pizza)"
+   - Ajuste técnico: Soma exata de 100,0% entre as 11 empresas; colchete lateral limpo nos Top 3 (78%).
+   - Legenda: Figura 2.2 — Comparação Antes e Depois: de 11 fatias ilegíveis para barras ordenadas destacando os 3 líderes (78% do mercado).
+
+3. fig-03-01-razao-dados-tinta.png / .svg
+   - Capítulo 3 — Seção "A Razão Dados-Tinta de Tufte"
+   - Ajuste técnico: Base de comparação explícita (+36% vs. T3: R$ 2,5M para R$ 3,4M).
+   - Legenda: Figura 3.1 — Aplicação da razão dados-tinta: remoção de ruído visual para destacar o crescimento de +36% no T4 em relação ao T3.
+
+4. fig-04-01-uso-estrategico-cinza.png / .svg
+   - Capítulo 4 — Seção "O Uso Estratégico do Cinza"
+   - Ajuste técnico: Rótulo de referência em Outubro (R$ 475k) para validar visualmente o salto de +45% vs. Out em Novembro (R$ 690k).
+   - Legenda: Figura 4.1 — Uso de atributos pré-atentivos: cinza neutro como contexto e verde-esmeralda apenas na anomalia de Novembro.
+
+5. fig-04-02-caso-regiao-sul.png / .svg
+   - Capítulo 4 — Logo após o quadro "Caso Ilustrativo (Lançamento em 4 Regiões)"
+   - Ajuste técnico: Correção terminológica de ROI para ROAS (Retorno sobre Mídia, medido em múltiplo 9,8x).
+   - Legenda: Figura 4.2 — Redesenho orientado à decisão: Região Sul em posição nobre (canto esquerdo) com destaque pré-atentivo de ROAS.
+
+6. fig-06-01-anatomia-grafico.png / .svg
+   - Capítulo 6 — Final da "Seção I: Os Componentes Universais da Clareza"
+   - Ajuste técnico: Consistência matemática exata entre T3 (R$ 360k) e T4 (R$ 414k = +15,0%) e indicação explícita da base do eixo Y (80k).
+   - Legenda: Figura 6.1 — Os seis componentes universais de um gráfico eficaz aplicados em conjunto.
+
+7. fig-06-02-histograma-bins.png / .svg
+   - Capítulo 6 — Logo após o quadro "Caso Ilustrativo (Distribuição de Dealers — 2021)"
+   - Ajuste técnico: Mesma unidade no eixo Y ("Número de dealers", 0 a 140) em ambos os painéis para comparação direta sem mudança de métrica.
+   - Legenda: Figura 6.2 — Efeito da largura das faixas (bins) na leitura de um histograma: comparação entre intervalos irregulares e intervalos uniformes.
