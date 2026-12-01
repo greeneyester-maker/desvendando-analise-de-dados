@@ -9,6 +9,7 @@ import { GlossaryPage } from "./GlossaryPage";
 import { SupportCard } from "./SupportCard";
 import { FigureCard } from "./FigureCard";
 import { BookFigure } from "./BookFigure";
+import { CHAPTER_AUDIO, ChapterAudioPlayer } from "./ChapterAudioPlayer";
 import { FIGURE_SOURCES } from "@/data/figures";
 import { PixModal } from "./PixModal";
 import { cn } from "@/lib/utils";
@@ -77,6 +78,9 @@ export function ChapterView({
   return (
     <article className="min-w-0 pb-10">
       <ChapterHeader chapter={chapter} />
+      {CHAPTER_AUDIO[chapter.id] && (
+        <ChapterAudioPlayer key={chapter.id} chapterId={chapter.id} />
+      )}
       <div
         className="mt-8 space-y-6"
         style={{ fontSize: "var(--reading-size)", lineHeight: "var(--reading-leading)" }}

@@ -70,6 +70,10 @@ src/
 - **Checklists** dos quadros "Desafio do Analista" com progresso salvo no navegador
 - **Busca global** (`Ctrl+K`) em todos os capitulos e no glossario, com salto ao trecho
 - Navegacao "Capitulo Anterior / Proximo Capitulo"
+- **Player de audio-resumo** no Prefacio e em cada capitulo (abaixo do titulo, antes do texto):
+  play/pause, barra clicavel, tempo atual/duracao e velocidade 1x/1.25x/1.5x/2x.
+  Pausa sozinho ao trocar de capitulo; sem arquivo, mostra "Audio resumo em breve".
+  Arquivos em `public/audios/` (ver o README da pasta)
 - **32 ilustracoes oficiais** no ritmo editorial didatico: pergunta-chave em destaque,
   fundamentacao e ilustracao ao final do bloco, com **explicacao pratica** e
   **pergunta de fixacao** na legenda, quadro de fundo branco (mesmo no modo escuro)
