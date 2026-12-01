@@ -48,6 +48,14 @@ export type BookBlock =
       alt: string;
       explanation?: string;
       question?: string;
+    }
+  | {
+      type: "question";
+      id: string;
+      title: string;
+      text: string;
+      storageKey: string;
+      showActions?: boolean;
     };
 
 export interface ChapterNote {
@@ -57,7 +65,7 @@ export interface ChapterNote {
 
 export interface Chapter {
   id: string;
-  kind: "prefacio" | "capitulo" | "glossario" | "autor";
+  kind: "prefacio" | "capitulo" | "glossario" | "autor" | "aprenda-mais";
   number: number | null;
   label: string;
   title: string;

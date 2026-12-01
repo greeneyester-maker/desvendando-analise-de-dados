@@ -153,7 +153,12 @@ export default function App() {
 
   /** Monta a hash de destino de um capítulo ("" = capa). */
   const chapterIdOf = useCallback(
-    (chapterId: string) => (chapterId === "" ? "/" : `/capitulo/${chapterId}`),
+    (chapterId: string) =>
+      chapterId === ""
+        ? "/"
+        : chapterId === "aprenda-mais"
+          ? "/aprenda-mais"
+          : `/capitulo/${chapterId}`,
     [],
   );
 

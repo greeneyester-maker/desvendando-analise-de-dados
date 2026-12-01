@@ -9,6 +9,7 @@ import { GlossaryPage } from "./GlossaryPage";
 import { SupportCard } from "./SupportCard";
 import { FigureCard } from "./FigureCard";
 import { BookFigure } from "./BookFigure";
+import { QuestionBlock } from "./QuestionBlock";
 import { CHAPTER_AUDIO, ChapterAudioPlayer } from "./ChapterAudioPlayer";
 import { FIGURE_SOURCES } from "@/data/figures";
 import { PixModal } from "./PixModal";
@@ -349,6 +350,16 @@ function BlockRenderer({
           alt={block.alt}
           explanation={block.explanation}
           question={block.question}
+        />
+      );
+    case "question":
+      return (
+        <QuestionBlock
+          id={block.id}
+          title={block.title}
+          text={block.text}
+          storageKey={block.storageKey}
+          showActions={block.showActions}
         />
       );
   }

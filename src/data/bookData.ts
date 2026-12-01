@@ -776,6 +776,40 @@ export const BOOK: Book = {
       notes: [{ term: "AutoML", definition: "aprendizado de máquina automatizado: plataformas que constroem modelos preditivos com pouca programação." }, { term: "Big Data", definition: "volumes de dados tão grandes ou variados que exigem tecnologias específicas." }],
     },
     {
+      id: "aprenda-mais",
+      kind: "aprenda-mais",
+      number: null,
+      label: "Aprenda Mais",
+      title: "Aprenda Mais: Da Leitura à Prática", tagline: "Da leitura à prática: quatro passos para revisar e aplicar",
+      wordCount: 798, readingMinutes: 4,
+      blocks: [
+        { type: 'paragraph', id: "aprenda-mais-b1", text: "Ler sobre dados é só o começo. O que realmente faz diferença no trabalho é mudar a forma como você apresenta números e ajuda sua equipe a decidir. Esta seção reúne quatro passos simples para revisar o que você aprendeu e colocar tudo em prática no seu dia a dia." },
+        { type: 'heading', id: "aprenda-mais-b2", level: 2, text: "Tópico 1: Analise mais a fundo" },
+        { type: 'paragraph', id: "aprenda-mais-b3", text: "Pense na sua rotina de trabalho hoje e responda às quatro perguntas abaixo com suas próprias palavras. Suas respostas ficam salvas apenas no seu navegador:" },
+        { type: 'question', id: "aprenda-mais-b4", title: "Pergunta 1 — Os números batem na sua empresa?", text: "Se duas pessoas de áreas diferentes puxarem o mesmo indicador hoje (como vendas, lucro ou cancelamentos), elas chegam ao mesmo número? Qual indicador da sua área precisa de uma regra única primeiro?", storageKey: "aprenda_mais_q1" },
+        { type: 'question', id: "aprenda-mais-b5", title: "Pergunta 2 — Você confia no número sem conferir?", text: "Você já viu alguma decisão ser tomada com base em um gráfico bonito, mas com dados errados ou desatualizados? O que você pode checar antes da próxima reunião para evitar esse erro?", storageKey: "aprenda_mais_q2" },
+        { type: 'question', id: "aprenda-mais-b6", title: "Pergunta 3 — Seu gráfico vai direto ao ponto?", text: "Olhe para o principal relatório ou painel que você entrega hoje. Se um diretor bater o olho nele por 10 segundos, ele entende na hora o que precisa fazer? O que você pode tirar da tela para deixar a mensagem mais limpa?", storageKey: "aprenda_mais_q3" },
+        { type: 'question', id: "aprenda-mais-b7", title: "Pergunta 4 — O que você pode passar para a IA?", text: "Qual tarefa chata e repetitiva da sua semana (como limpar planilhas, resumir reuniões ou escrever rascunhos) você pode pedir para a IA ajudar, sobrando mais tempo para você analisar e conversar com as pessoas?", storageKey: "aprenda_mais_q4", showActions: true },
+        { type: 'heading', id: "aprenda-mais-b8", level: 2, text: "Tópico 2: Medite no que aprendeu" },
+        { type: 'paragraph', id: "aprenda-mais-b9", text: "Quatro ideias principais para guardar antes de montar sua próxima análise:" },
+        { type: 'box', id: "aprenda-mais-b10", category: "licao", title: "Quatro ideias para guardar", rows: ["A pergunta vem antes da ferramenta: não adianta abrir o programa de gráficos ou a IA sem saber qual problema você quer resolver e quem vai ler o resultado.", "Menos poluição, mais atenção: ninguém tem tempo sobrando. Tirar cores desnecessárias, bordas e excesso de números faz o que importa saltar aos olhos.", "Confiança se constrói todos os dias: um painel só é usado de verdade quando os números têm dono, regra clara e conferência constante.", "A IA ajuda, mas você decide: a máquina faz o trabalho pesado e rápido, mas entender o contexto da empresa e assumir a responsabilidade pela decisão continua sendo papel seu."]
+        },
+        { type: 'heading', id: "aprenda-mais-b11", level: 2, text: "Tópico 3: Pense no quadro completo" },
+        { type: 'paragraph', id: "aprenda-mais-b12", text: "Como o trabalho com dados e Inteligência Artificial está mudando as empresas:" },
+        { type: 'box', id: "aprenda-mais-b13", category: "licao", title: "O que está mudando", rows: ["Decisões baseadas em fatos, não em palpites: hoje, bons líderes não guardam planilhas só para si. Eles compartilham os mesmos dados com a equipe e usam perguntas bem feitas para tirar respostas melhores tanto das pessoas quanto da IA.", "Dados no centro das finanças e dos negócios: pesquisas com diretores financeiros (PwC, 2022; Gartner e Workday, projeções para 2026) mostram que 73% tratam a digitalização como prioridade alta e 56% buscam cortar custos usando melhor os dados. No Brasil, estudos recentes da Microsoft e da EY apontam que 74% das pequenas e médias empresas já usam IA no dia a dia e 56% das organizações que adotaram a tecnologia já aumentaram lucros ou reduziram despesas.", "Falta gente preparada — e sobra oportunidade: levantamentos feitos entre 2024 e 2025 mostram que 81% das empresas brasileiras têm dificuldade para contratar profissionais de dados e tecnologia. Ao mesmo tempo, o FMI e o Fórum Econômico Mundial estimam que 40% das funções vão mudar com a IA e 60% dos trabalhadores precisarão aprender novas habilidades até 2027. Quem sabe analisar dados e explicar com clareza sai na frente.", "Segurança e cuidado com os dados: no início de 2025, o setor financeiro concentrou 20,18% dos ataques cibernéticos no Brasil (ISH Tecnologia). Por isso, usar IA com responsabilidade significa proteger dados pessoais (LGPD), evitar vazamentos e sempre conferir de onde veio cada número."]
+        },
+        { type: 'heading', id: "aprenda-mais-b14", level: 2, text: "Tópico 4: Aprenda mais" },
+        { type: 'paragraph', id: "aprenda-mais-b15", text: "Passos simples para continuar evoluindo depois de fechar este livro:" },
+        { type: 'heading', id: "aprenda-mais-b16", level: 3, text: "Plano prático de 30-60-90 dias (1 hora por dia)" },
+        { type: 'box', id: "aprenda-mais-b17", category: "plano90", title: "30-60-90 dias", subtitle: "1 hora por dia", rows: ["Primeiros 30 dias — arrume a casa: escolha um relatório que você já faz, limpe o excesso de informação e treine pedir ajuda à IA dando contexto claro, em vez de comandos vagos.", "De 31 a 60 dias — teste na prática: use a IA para revisar textos, simular perguntas difíceis de chefes e procurar erros nas suas bases — mas confira cada número antes de apresentar.", "De 61 a 90 dias — compartilhe com o time: combine com sua equipe uma definição única para os principais números da área e apresente uma recomendação prática baseada em dados."]
+        },
+        { type: 'heading', id: "aprenda-mais-b18", level: 3, text: "Livros recomendados para ir além" },
+        { type: 'box', id: "aprenda-mais-b19", category: "referencias", title: "Livros recomendados", rows: ["Para contar histórias com gráficos: Storytelling com Dados (Cole Nussbaumer Knaflic) e Resonance (Nancy Duarte).", "Para criar painéis limpos e fáceis de usar: The Visual Display of Quantitative Information (Edward Tufte), Information Dashboard Design (Stephen Few) e O Design do Dia a Dia (Don Norman).", "Para convencer executivos e usar IA com ética: The Pyramid Principle (Barbara Minto), As Armas da Persuasão (Robert Cialdini) e o guia AI Risk Management Framework (NIST)."]
+        },
+      ],
+      notes: [],
+    },
+    {
       id: "glossario",
       kind: "glossario",
       number: null,
