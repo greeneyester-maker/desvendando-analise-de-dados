@@ -46,7 +46,11 @@ src/
     ui/               # primitivos (button, badge, card, input, checkbox, progress...)
   hooks/              # tema, fonte, rota hash, progresso de leitura, localStorage
   lib/               # parser de termos (*), indice de busca, utils, config Pix,
-                    # focusMode (Modo Foco persistido em localStorage)
+                    # focusMode (Modo Foco persistido em localStorage),
+                    # aprendaMaisStore (anotacoes da secao Aprenda Mais)
+  public/
+    audios/          # 12 audios-resumo (M4A) mapeados em ChapterAudioPlayer
+    images/figuras/  # 32 SVGs das ilustracoes oficiais
 ```
 
 ## Atualizar as ilustracoes
@@ -74,6 +78,9 @@ src/
   play/pause, barra clicavel, tempo atual/duracao e velocidade 1x/1.25x/1.5x/2x.
   Pausa sozinho ao trocar de capitulo; sem arquivo, mostra "Audio resumo em breve".
   Arquivos em `public/audios/` (ver o README da pasta)
+- **Secao "Aprenda Mais: Da Leitura a Pratica"** (`#/aprenda-mais`, entre o Capitulo 11 e o
+  Glossario): 4 perguntas de reflexao com anotacoes salvas no navegador (localStorage),
+  botoes de copiar/limpar, e os topicos de revisao, cenario e plano 30-60-90 dias
 - **32 ilustracoes oficiais** no ritmo editorial didatico: pergunta-chave em destaque,
   fundamentacao e ilustracao ao final do bloco, com **explicacao pratica** e
   **pergunta de fixacao** na legenda, quadro de fundo branco (mesmo no modo escuro)

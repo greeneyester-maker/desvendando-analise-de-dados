@@ -81,6 +81,8 @@
 - Botao **Modo Foco (ocultar imagens)** no header, persistido em localStorage, com card compacto 'Ver ilustracao'
 - Badge **PERGUNTA-CHAVE** (borda lateral na cor primaria) nos subtitles em forma de pergunta
 - Imagens servidas de `public/images/figuras/` via `import.meta.env.BASE_URL` (HTML de 505 KB + 32 SVGs ao lado)
+- Player de audio-resumo no Prefacio e nos 11 capitulos (`ChapterAudioPlayer.tsx`, audios em `public/audios/`)
+- Secao "Aprenda Mais: Da Leitura a Pratica" entre o Capitulo 11 e o Glossario (`QuestionBlock.tsx`, anotacoes salvas em localStorage)
 
 ## 4. Build e validacao em navegador
 

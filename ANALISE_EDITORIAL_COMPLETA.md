@@ -6,12 +6,15 @@
 - **Fonte:** `Desvendando_o_Mundo_da_Analise_de_Dados_Versao_Final (1).docx`
 - **Extração:** 100% via `python-docx` — 857 blocos, 808 parágrafos, 49 tabelas (quadros), 15.152 palavras brutas, sem qualquer resumo ou truncamento.
 - **Estrutura identificada:** Capa · Sumário · Prefácio · Capítulos 1 a 11 · Glossário (55 termos) · Sobre o Autor.
-- **Base corrigida:** `site-livro/src/data/bookData.ts` (19.100 palavras · 97 minutos de leitura estimados · 581 blocos: 343 parágrafos, 46 quadros, 122 títulos, 35 listas, 3 citações e 32 ilustrações).
+- **Base corrigida:** `site-livro/src/data/bookData.ts` (19.898 palavras · 101 minutos de leitura estimados · 600 blocos: 348 parágrafos, 50 quadros, 128 títulos, 35 listas, 3 citações, 32 ilustrações e 4 perguntas de reflexão).
 
 > **Atualização (30/11/2026):** após esta análise, foi aplicada a intervenção nas 32 ilustrações
 > oficiais (posicionamento no fluxo de leitura, explicação prática e pergunta de fixação em cada
-> legenda, Modo Foco e badge PERGUNTA-CHAVE). Nenhuma palavra do texto foi alterada — as métricas
-> acima permanecem como registro fiel da base revisada. Ver `site-livro/AUDITORIA_FIGURAS.md`.
+> legenda, Modo Foco e badge PERGUNTA-CHAVE), o player de áudio-resumo no Prefácio e nos 11
+> capítulos, e a nova seção **"Aprenda Mais: Da Leitura à Prática"** (entre o Capítulo 11 e o
+> Glossário, com anotações do leitor salvas no navegador). Nenhuma palavra do texto original foi
+> alterada — os 19.100 palavras da obra revisada continuam íntegros; o acrescido de 798 palavras
+> é conteúdo novo da seção Aprenda Mais. Ver `site-livro/AUDITORIA_FIGURAS.md`.
 
 ---
 
