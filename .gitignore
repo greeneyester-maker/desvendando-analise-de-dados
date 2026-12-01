@@ -30,3 +30,6 @@ desktop.ini
 
 # TypeScript build info
 *.tsbuildinfo
+
+# Material-fonte das ilustracoes (nao versionado; usado localmente)
+imagens/

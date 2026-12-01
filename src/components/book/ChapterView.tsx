@@ -111,11 +111,15 @@ function BookFigureWrapper({
   file,
   caption,
   alt,
+  explanation,
+  question,
 }: {
   id: string;
   file: string;
   caption: string;
   alt: string;
+  explanation?: string;
+  question?: string;
 }) {
   const src = FIGURE_SOURCES[file] ?? "";
   const dash = caption.indexOf(" — ");
@@ -129,9 +133,25 @@ function BookFigureWrapper({
       src={src}
       caption={title}
       alt={alt}
+      explanation={explanation}
+      question={question}
     />
   );
 }
+
+/** Indica se um titulo e uma pergunta-guia (recebe o badge PERGUNTA-CHAVE). */
+function isQuestionHeading(text: string): boolean {
+  return text.trim().endsWith("?");
+}
+
+const QUESTION_BADGE = (
+  <Badge
+    variant="outline"
+    className="ml-2 align-middle text-[9px] font-bold uppercase tracking-wider text-primary border-primary/40"
+  >
+    PERGUNTA-CHAVE
+  </Badge>
+);
 
 /** Alternância manual Lido / Não lido no rodapé do capítulo. */
 function ReadToggle({
@@ -212,6 +232,42 @@ function BlockRenderer({
 }) {
   switch (block.type) {
     case "heading":
+      if (isQuestionHeading(block.text)) {
+        if (block.level >= 3) {
+          return (
+            <div
+              id={block.id}
+              className="scroll-mt-24 border-l-4 border-l-primary pt-2 pl-3"
+            >
+              <h3 className="text-[1.15em] font-bold">
+                <RichText
+                  text={block.text}
+                  glossary={glossary}
+                  onOpenGlossary={onOpenGlossary}
+                  boldLead={false}
+                />
+                {QUESTION_BADGE}
+              </h3>
+            </div>
+          );
+        }
+        return (
+          <div
+            id={block.id}
+            className="scroll-mt-24 border-t border-border pt-5 first:border-t-0 first:pt-0 border-l-4 border-l-primary pl-3"
+          >
+            <h2 className="text-[1.35em] font-extrabold tracking-tight">
+              <RichText
+                text={block.text}
+                glossary={glossary}
+                onOpenGlossary={onOpenGlossary}
+                boldLead={false}
+              />
+              {QUESTION_BADGE}
+            </h2>
+          </div>
+        );
+      }
       if (block.level >= 3) {
         return (
           <h3 id={block.id} className="scroll-mt-24 pt-2 text-[1.15em] font-bold">
@@ -287,6 +343,8 @@ function BlockRenderer({
           file={block.file}
           caption={block.caption}
           alt={block.alt}
+          explanation={block.explanation}
+          question={block.question}
         />
       );
   }

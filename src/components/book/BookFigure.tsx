@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Maximize2, Minus, Plus, X, ZoomIn } from "lucide-react";
+import { Eye, EyeOff, Maximize2, Minus, Plus, X, ZoomIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useFocusMode } from "@/lib/focusMode";
 
 const ZOOM_LEVELS = [100, 150, 200] as const;
 
@@ -13,51 +14,106 @@ interface BookFigureProps {
   src: string;
   caption: string;
   alt: string;
+  explanation?: string;
+  question?: string;
 }
 
-export function BookFigure({ id, number, title, src, caption, alt }: BookFigureProps) {
+export function BookFigure({
+  id,
+  number,
+  title,
+  src,
+  caption,
+  alt,
+  explanation,
+  question,
+}: BookFigureProps) {
   const [lightbox, setLightbox] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const focus = useFocusMode();
+  const hidden = focus && !revealed;
 
   return (
-    <figure
-      id={id}
-      className="relative left-1/2 w-[min(100vw-2.5rem,64rem)] -translate-x-1/2 scroll-mt-24"
-    >
-      <div className="overflow-hidden rounded-lg border border-border bg-card">
-        <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="shrink-0 rounded bg-accent px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-accent-foreground">
-              {number}
-            </span>
-            <h4 className="min-w-0 truncate text-sm font-bold">{title}</h4>
-          </div>
+    <figure id={id} className="scroll-mt-24">
+      {hidden ? (
+        <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-border bg-muted/40 px-4 py-3">
+          <span className="text-sm text-muted-foreground">
+            <span className="font-semibold text-foreground">{number}</span> — ilustração
+            oculta pelo Modo Foco
+          </span>
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
-            className="shrink-0 gap-1.5 text-xs"
-            onClick={() => setLightbox(true)}
+            className="gap-1.5 text-xs"
+            onClick={() => setRevealed(true)}
           >
-            <ZoomIn className="h-3.5 w-3.5" />
-            Ampliar
+            <Eye className="h-3.5 w-3.5" />
+            Ver ilustração
           </Button>
         </div>
-        <button
-          type="button"
-          onClick={() => setLightbox(true)}
-          className="block w-full cursor-zoom-in bg-white p-3 sm:p-4"
-          aria-label={"Ampliar " + number + ": " + title}
-        >
-          <img
-            src={src}
-            alt={alt}
-            loading="lazy"
-            decoding="async"
-            className="h-auto w-full object-contain"
-          />
-        </button>
-      </div>
-      <figcaption className="mx-auto mt-2 max-w-3xl px-1 text-center text-[0.78em] leading-relaxed text-muted-foreground">
-        <span className="font-semibold text-foreground">{number}.</span> {caption}
+      ) : (
+        <div className="relative mx-auto w-full max-w-3xl">
+          <div className="overflow-hidden rounded-xl border border-border bg-white p-2 sm:p-3">
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => setLightbox(true)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setLightbox(true);
+                }
+              }}
+              className="block w-full cursor-zoom-in"
+              aria-label={"Ampliar " + number + ": " + title}
+            >
+              <img
+                src={src}
+                alt={alt}
+                decoding="async"
+                className="block h-auto w-full object-contain"
+                style={{ aspectRatio: "13 / 6.9" }}
+              />
+            </div>
+          </div>
+          <div className="absolute right-3 top-3 flex items-center gap-1.5">
+            {focus && (
+              <Button
+                variant="secondary"
+                size="sm"
+                className="gap-1.5 text-xs"
+                onClick={() => setRevealed(false)}
+              >
+                <EyeOff className="h-3.5 w-3.5" />
+                Ocultar
+              </Button>
+            )}
+            <Button
+              variant="secondary"
+              size="sm"
+              className="gap-1.5 text-xs"
+              onClick={() => setLightbox(true)}
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+              Ampliar
+            </Button>
+          </div>
+        </div>
+      )}
+      <figcaption className="mx-auto mt-2 max-w-3xl px-1 text-sm leading-relaxed">
+        <span className="block font-semibold text-foreground">
+          {number}. {caption}
+        </span>
+        {explanation ? (
+          <span className="mt-1 block text-sm text-muted-foreground">
+            {explanation}
+          </span>
+        ) : null}
+        {question ? (
+          <span className="mt-1.5 block text-sm italic text-foreground/85">
+            {question}
+          </span>
+        ) : null}
       </figcaption>
       {lightbox && (
         <Lightbox
@@ -178,7 +234,7 @@ function Lightbox({ number, title, src, alt, onClose }: LightboxProps) {
           <img src={src} alt={alt} className="h-auto w-full object-contain" />
         </div>
       </div>
-      <footer className="relative border-t border-white/10 bg-ink/90 px-4 py-2 text-center text-[11px] text-ink-muted">
+      <footer className="relative border-t border-white/10 bg-ink/90 px-2 py-2 text-center text-[11px] text-ink-muted">
         <Maximize2 className="mr-1 inline h-3 w-3" />
         Arraste para navegar · Esc para fechar · + e - para zoom
       </footer>

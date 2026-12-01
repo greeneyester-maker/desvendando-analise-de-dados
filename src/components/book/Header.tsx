@@ -1,9 +1,10 @@
-import { ExternalLink, Home, Menu, Moon, Search, Sun, Type } from "lucide-react";
+import { ExternalLink, Eye, EyeOff, Home, Menu, Moon, Search, Sun, Type } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Progress } from "@/components/ui/progress";
 import { SupportButton } from "@/components/book/SupportButton";
 import { cn } from "@/lib/utils";
+import { toggleFocusMode, useFocusMode } from "@/lib/focusMode";
 
 const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/#perfil";
 
@@ -32,6 +33,7 @@ export function Header({
   onHome,
   onOpenPix,
 }: HeaderProps) {
+  const focus = useFocusMode();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-[var(--header-surface)] backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-[100rem] items-center gap-2 px-4 lg:px-6">
@@ -120,6 +122,26 @@ export function Header({
             </button>
           ))}
         </div>
+
+        <Button
+          variant="ghost"
+          size="iconSm"
+          onClick={toggleFocusMode}
+          aria-pressed={focus}
+          aria-label={
+            focus
+              ? "Desativar Modo Foco (mostrar ilustrações)"
+              : "Ativar Modo Foco (ocultar imagens)"
+          }
+          title={
+            focus
+              ? "Modo Foco ativo — clique para mostrar as ilustrações"
+              : "Modo Foco (ocultar imagens)"
+          }
+          className={focus ? "text-primary hover:bg-primary/10 hover:text-primary" : undefined}
+        >
+          {focus ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+        </Button>
 
         <Button
           variant="ghost"

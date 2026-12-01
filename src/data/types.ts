@@ -1,4 +1,4 @@
-export type BoxCategory =
+﻿export type BoxCategory =
   | "caso"
   | "trajetoria"
   | "ia"
@@ -40,7 +40,15 @@ export type BookBlock =
       rows: string[];
       checklist?: Checklist;
     }
-  | { type: "figure"; id: string; file: string; caption: string; alt: string };
+  | {
+      type: "figure";
+      id: string;
+      file: string;
+      caption: string;
+      alt: string;
+      explanation?: string;
+      question?: string;
+    };
 
 export interface ChapterNote {
   term: string;
