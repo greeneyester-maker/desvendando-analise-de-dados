@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import {
   BookOpen,
   Check,
@@ -82,16 +82,6 @@ export function Sidebar({
 
         <button
           type="button"
-          onClick={onHome}
-          className="mt-2 flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground transition-opacity hover:opacity-90"
-          title="Voltar à capa do livro"
-          aria-label="Voltar à capa do livro"
-        >
-          <BookOpen className="h-4 w-4" />
-        </button>
-
-        <button
-          type="button"
           onClick={onToggleCollapsed}
           className="mt-2 flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           title="Expandir sumário"
@@ -156,18 +146,16 @@ export function Sidebar({
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 pb-4 pt-6">
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onHome}
-            className="group inline-flex items-center gap-2 text-sm font-extrabold tracking-tight"
+            className="group -mx-1 inline-flex items-center gap-1.5 rounded px-1 text-[13px] font-medium text-[#475569] transition-colors hover:text-[#0B5D3B] dark:text-[#94A3B8] dark:hover:text-emerald-400"
             title="Início / Capa"
             aria-label="Início / Capa"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <BookOpen className="h-4 w-4" />
-            </span>
-            <Home className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground" />
+            <Home className="h-4 w-4" />
+            <span className="max-[480px]:hidden">Início</span>
           </button>
           <button
             type="button"

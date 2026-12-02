@@ -1,4 +1,4 @@
-﻿import { HeartHandshake } from "lucide-react";
+import { HeartHandshake } from "lucide-react";
 import { SupportButton } from "@/components/book/SupportButton";
 
 interface SupportCardProps {
@@ -23,7 +23,10 @@ export function SupportCard({ onSupport, chapterLabel }: SupportCardProps) {
             </p>
           </div>
         </div>
-        <SupportButton onSupport={onSupport} className="shrink-0" />
+        <SupportButton
+          onSupport={onSupport}
+          className="shrink-0 bg-[#0B5D3B] text-white hover:bg-[#08472D]"
+        />
       </div>
     </section>
   );
