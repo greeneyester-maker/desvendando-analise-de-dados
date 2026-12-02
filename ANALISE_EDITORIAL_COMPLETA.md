@@ -16,6 +16,14 @@
 > nenhuma ilustração, quadro estrutural, rota ou componente afetado. Ver
 > `site-livro/AUDITORIA_FIGURAS.md`.
 
+> **Atualização (02/12/2026) — os números acima são o retrato de 01/12:** o site agora tem
+> **35 ilustrações (30 SVGs + 5 PNGs 4K)**, 20.818 palavras e a seção "Sobre o Autor" traz a bio
+> completa (trajetória do portfolio profissional) e o botão para o perfil do autor. Desde 01/12
+> entraram: 3 figuras novas no Capítulo 2 (2.1, 2.2 e 2.4, com renumeração das existentes para
+> 2.3/2.5/2.6), a figura 8.2 em 4K e a lista completa dos 5 Porquês (Cap. 8), o caso do piloto de
+> IA como "Caso Ilustrativo (Hipotético)" com a figura 11.3 em 4K (Cap. 11) e o botão de portfolio
+> no "Sobre o Autor". Estado atual e verificações: `AUDITORIA_FIGURAS.md`.
+
 ---
 
 ## 1. Resumo executivo (principais achados)
