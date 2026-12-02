@@ -127,9 +127,25 @@ function BookFigureWrapper({
   question?: string;
 }) {
   const src = FIGURE_SOURCES[file] ?? "";
+  // Dois formatos oficiais de legenda:
+  //   "Figura X.Y — Título..." (32 ilustracoes originais, com travessao)
+  //   "Figura X.Y. Título..."  (novas ilustracoes 4K do Cap. 2/8, com ponto)
   const dash = caption.indexOf(" — ");
-  const number = dash >= 0 ? caption.slice(0, dash) : "Figura";
-  const title = dash >= 0 ? caption.slice(dash + 3) : caption;
+  let number: string;
+  let title: string;
+  if (dash >= 0) {
+    number = caption.slice(0, dash);
+    title = caption.slice(dash + 3);
+  } else {
+    const ponto = caption.match(/^(Figura [0-9.]+)\.\s*(.*)$/);
+    if (ponto) {
+      number = ponto[1];
+      title = ponto[2];
+    } else {
+      number = "Figura";
+      title = caption;
+    }
+  }
   return (
     <BookFigure
       id={id}

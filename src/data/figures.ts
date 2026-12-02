@@ -1,13 +1,19 @@
 /**
- * Mapa das 32 ilustracoes oficiais do livro.
- * Arquivos publicos em /images/figuras (SVG vetorial).
+ * Mapa das 36 ilustracoes oficiais do livro (32 em SVG vetorial + 4 novas em PNG 4K).
+ * Arquivos publicos em /images/figuras.
  * Caminhos relativos via import.meta.env.BASE_URL: funcionam em npm run dev
  * e no GitHub Pages (subdiretorio /desvendando-analise-de-dados/).
+ * As chaves das novas figuras incluem a extensao (.png) para diferenciar do padrao SVG.
  */
 
 const BASE = import.meta.env.BASE_URL;
 
 export const FIGURE_SOURCES: Record<string, string> = {
+  "cap02-fig01-star-schema.png": `${BASE}images/figuras/cap02-fig01-star-schema.png`,
+  "cap02-fig02-resumo-vs-detalhada.png": `${BASE}images/figuras/cap02-fig02-resumo-vs-detalhada.png`,
+  "cap02-fig04-histograma-boxplot.png": `${BASE}images/figuras/cap02-fig04-histograma-boxplot.png`,
+  "cap08-fig02-5-porques.png": `${BASE}images/figuras/cap08-fig02-5-porques.png`,
+  "fig-08-01-arquitetura-coesao-visual": `${BASE}images/figuras/fig-08-01-arquitetura-coesao-visual.svg`,
   "fig-01-01-ciclo-vida-analise-dados": `${BASE}images/figuras/fig-01-01-ciclo-vida-analise-dados.svg`,
   "fig-01-02-maturidade-analitica": `${BASE}images/figuras/fig-01-02-maturidade-analitica.svg`,
   "fig-02-01-cinco-tipos-graficos": `${BASE}images/figuras/fig-02-01-cinco-tipos-graficos.svg`,
@@ -28,8 +34,6 @@ export const FIGURE_SOURCES: Record<string, string> = {
   "fig-07-01-grande-ideia-storyboard": `${BASE}images/figuras/fig-07-01-grande-ideia-storyboard.svg`,
   "fig-07-02-estruturas-narrativas-aristoteles-duarte": `${BASE}images/figuras/fig-07-02-estruturas-narrativas-aristoteles-duarte.svg`,
   "fig-07-03-caso-board-47-slides-vs-3-atos": `${BASE}images/figuras/fig-07-03-caso-board-47-slides-vs-3-atos.svg`,
-  "fig-08-01-arquitetura-coesao-visual": `${BASE}images/figuras/fig-08-01-arquitetura-coesao-visual.svg`,
-  "fig-08-02-fluxo-5-porques-drilldown": `${BASE}images/figuras/fig-08-02-fluxo-5-porques-drilldown.svg`,
   "fig-08-03-acessibilidade-daltonismo-contraste": `${BASE}images/figuras/fig-08-03-acessibilidade-daltonismo-contraste.svg`,
   "fig-09-01-piramide-minto-vs-tradicional": `${BASE}images/figuras/fig-09-01-piramide-minto-vs-tradicional.svg`,
   "fig-09-02-jornada-daily-sales-8-etapas": `${BASE}images/figuras/fig-09-02-jornada-daily-sales-8-etapas.svg`,
