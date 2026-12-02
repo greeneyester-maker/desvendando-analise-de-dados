@@ -17,7 +17,7 @@ import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
-const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/#perfil";
+const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/";
 
 interface SidebarProps {
   chapters: Chapter[];
@@ -282,19 +282,11 @@ export function Sidebar({
         <button
           type="button"
           onClick={onOpenPix}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-500"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#0B5D3B] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#08472D]"
         >
           <HeartHandshake className="h-3.5 w-3.5" />
           Apoiar o autor (Pix)
         </button>
-        <a
-          href={PORTFOLIO_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
-        >
-          ← Voltar ao portfólio profissional
-        </a>
         <p className="text-[10px] leading-relaxed text-muted-foreground">
           São Paulo, 2026 · Todos os direitos reservados.
         </p>

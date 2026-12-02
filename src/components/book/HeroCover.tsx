@@ -1,4 +1,4 @@
-﻿import { RotateCcw, ArrowRight, BookMarked, Clock3, LayoutGrid, Sparkles } from "lucide-react";
+import { RotateCcw, ArrowRight, BookMarked, Clock3, LayoutGrid, Sparkles } from "lucide-react";
 import type { Chapter } from "@/data/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -96,7 +96,7 @@ export function HeroCover({
               Glossário interativo
             </Button>
             <a
-              href="https://jose-cabral-perfil-profissional.lovable.app/#perfil"
+              href="https://jose-cabral-perfil-profissional.lovable.app/"
               target="_blank"
               rel="noreferrer"
               className="text-sm font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"

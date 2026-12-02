@@ -7,7 +7,7 @@ import { SupportButton } from "@/components/book/SupportButton";
 import { cn } from "@/lib/utils";
 import { toggleFocusMode, useFocusMode } from "@/lib/focusMode";
 
-const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/#perfil";
+const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/";
 
 export type FontSize = "p" | "m" | "g";
 

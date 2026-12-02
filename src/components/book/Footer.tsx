@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 
-const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/#perfil";
+const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/";
 
 export function Footer() {
   return (
@@ -23,7 +23,7 @@ export function Footer() {
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
         >
-          Portfólio profissional do autor
+          Sobre o autor
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>
