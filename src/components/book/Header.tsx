@@ -150,7 +150,7 @@ export function Header({
           rel="noreferrer"
           className={cn(buttonVariants({ variant: "outline", size: "sm" }), "hidden lg:inline-flex")}
         >
-          Portfólio
+          Sobre o autor
           <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </div>

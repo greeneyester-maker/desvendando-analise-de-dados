@@ -156,28 +156,18 @@ export function Sidebar({
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 pb-4 pt-6">
-        <div className="mb-3 flex">
-          <button
-            type="button"
-            onClick={onHome}
-            className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            title="Início / Capa"
-            aria-label="Início / Capa"
-          >
-            <Home className="h-3.5 w-3.5" />
-          </button>
-        </div>
         <div className="flex items-start justify-between gap-2">
           <button
             type="button"
             onClick={onHome}
             className="group inline-flex items-center gap-2 text-sm font-extrabold tracking-tight"
-            title="Voltar à capa do livro"
+            title="Início / Capa"
+            aria-label="Início / Capa"
           >
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <BookOpen className="h-4 w-4" />
             </span>
-            José Cabral
+            <Home className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-foreground" />
           </button>
           <button
             type="button"
@@ -304,7 +294,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={onOpenPix}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-border bg-transparent px-3 py-2 text-xs font-semibold transition-colors hover:bg-accent hover:text-accent-foreground"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-500"
         >
           <HeartHandshake className="h-3.5 w-3.5" />
           Apoiar o autor (Pix)
