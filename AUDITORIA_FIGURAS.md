@@ -59,10 +59,10 @@
 - [PASS] figures.ts cobre os 34 arquivos com BASE_URL (30 SVG + 4 PNG) - 34 entradas
 - [PASS] Nenhuma ilustracao no topo do capitulo ou antes da explicacao - 0 ocorrencias em 34
 - [PASS] Nenhuma ilustracao empilhada - 0 ocorrencias
-- [PASS] HTMLs de distribuicao identicos ao build - {'ABRIR-O-LIVRO-AQUI.html': 526, 'Desvendendo_o_Mundo_da_Analise_de_Dados.html': 526, 'Desvendando_o_Mundo_da_Analise_de_Dados.html': 526}
+- [PASS] HTMLs de distribuicao identicos ao build - {'ABRIR-O-LIVRO-AQUI.html': 528, 'Desvendendo_o_Mundo_da_Analise_de_Dados.html': 528, 'Desvendando_o_Mundo_da_Analise_de_Dados.html': 528}
 - [PASS] Pasta images/ ao lado dos HTMLs de distribuicao - 30 SVGs + 5 PNGs 4K em cada copia
 - [PASS] Preservacao: paragrafos - 347 blocos
-- [PASS] Preservacao: quadros - 50 blocos
+- [PASS] Preservacao: quadros - 51 blocos
 - [PASS] Preservacao: titulos - 128 blocos
 - [PASS] Preservacao: listas - 34 blocos
 - [PASS] Preservacao: citacoes - 3 blocos

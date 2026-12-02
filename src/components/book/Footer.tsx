@@ -11,6 +11,11 @@ export function Footer() {
           <p className="text-xs text-muted-foreground">
             José Cabral · São Paulo, 2026 · Edição digital interativa — leitura completa na web.
           </p>
+          <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground/80">
+            © 2026 José Cabral. Todos os direitos reservados. Proibida reprodução, obra
+            derivada ou mineração de dados/IA sem autorização expressa. Marcas citadas
+            pertencem a seus respectivos proprietários.
+          </p>
         </div>
         <a
           href={PORTFOLIO_URL}
