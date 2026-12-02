@@ -9,6 +9,7 @@
 const BASE = import.meta.env.BASE_URL;
 
 export const FIGURE_SOURCES: Record<string, string> = {
+  "cap10-fig01-caso-ilustrativo-ia.png": `${BASE}images/figuras/cap10-fig01-caso-ilustrativo-ia.png`,
   "cap02-fig01-star-schema.png": `${BASE}images/figuras/cap02-fig01-star-schema.png`,
   "cap02-fig02-resumo-vs-detalhada.png": `${BASE}images/figuras/cap02-fig02-resumo-vs-detalhada.png`,
   "cap02-fig04-histograma-boxplot.png": `${BASE}images/figuras/cap02-fig04-histograma-boxplot.png`,
@@ -42,6 +43,5 @@ export const FIGURE_SOURCES: Record<string, string> = {
   "fig-10-03-autonomia-agentes-plano-90-dias": `${BASE}images/figuras/fig-10-03-autonomia-agentes-plano-90-dias.svg`,
   "fig-11-01-ia-vs-humano-fronteira-valor": `${BASE}images/figuras/fig-11-01-ia-vs-humano-fronteira-valor.svg`,
   "fig-11-02-perfil-t-analista-futuro": `${BASE}images/figuras/fig-11-02-perfil-t-analista-futuro.svg`,
-  "fig-11-03-piloto-ia-12h-para-40min": `${BASE}images/figuras/fig-11-03-piloto-ia-12h-para-40min.svg`,
   "fig-ap-01-arvore-escolha-grafico": `${BASE}images/figuras/fig-ap-01-arvore-escolha-grafico.svg`,
 };

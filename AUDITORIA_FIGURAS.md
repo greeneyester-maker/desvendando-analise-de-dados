@@ -40,9 +40,9 @@
 | 30 | `fig-10-01-arquitetura-ia-bi-camada-semantica.svg` | Cap. 10 | apos o paragrafo | Como a inteligência artificial funciona dentro do BI: os cinco passos  | OK |
 | 31 | `fig-10-02-cinco-testes-governanca-ia.svg` | Cap. 10 | apos o paragrafo | Os cinco testes rápidos antes de confiar em uma resposta de IA e os ci | OK |
 | 32 | `fig-10-03-autonomia-agentes-plano-90-dias.svg` | Cap. 10 | apos o quadro | Graduação de autonomia de agentes de IA por risco e o roteiro prático  | OK |
-| 33 | `fig-11-01-ia-vs-humano-fronteira-valor.svg` | Cap. 11 | apos o paragrafo | A nova divisão do trabalho na análise de dados: tarefas operacionais a | OK |
-| 34 | `fig-11-02-perfil-t-analista-futuro.svg` | Cap. 11 | apos o paragrafo | O Perfil T do analista do futuro: profundidade técnica sustentando a a | OK |
-| 35 | `fig-11-03-piloto-ia-12h-para-40min.svg` | Cap. 11 | apos o quadro | Caso real (2023): redução de 12 horas para 40 minutos na preparação se | OK |
+| 33 | `cap10-fig01-caso-ilustrativo-ia.png.svg` | Cap. 11 | apos o paragrafo | Figura 11.3. Caso ilustrativo (2025): redução de 12 horas para 40 minu | OK |
+| 34 | `fig-11-01-ia-vs-humano-fronteira-valor.svg` | Cap. 11 | apos o paragrafo | A nova divisão do trabalho na análise de dados: tarefas operacionais a | OK |
+| 35 | `fig-11-02-perfil-t-analista-futuro.svg` | Cap. 11 | apos o paragrafo | O Perfil T do analista do futuro: profundidade técnica sustentando a a | OK |
 
 ## 2. Verificacoes automatizadas
 
@@ -55,9 +55,9 @@
 - [PASS] Todos os arquivos referenciados existem em public/images/figuras - 35/35
 - [PASS] Sem arquivos orfaos em public/images/figuras - 0
 - [PASS] Sem ilustracoes duplicadas - 35 unicos
-- [PASS] SVGs referenciados = SVGs em public/ = SVGs da fonte oficial - referenciados: 31 | public: 31 | fonte oficial: 32
-- [PASS] PNGs 4K referenciados = PNGs em public/ - 4 novos PNGs 4K
-- [PASS] figures.ts cobre os 36 arquivos com BASE_URL (32 SVG + 4 PNG) - 35 entradas
+- [PASS] SVGs referenciados = SVGs em public/ = SVGs da fonte oficial - referenciados: 30 | public: 30 | fonte oficial: 32
+- [PASS] PNGs 4K referenciados = PNGs em public/ - 5 novos PNGs 4K
+- [PASS] figures.ts cobre os 35 arquivos com BASE_URL (30 SVG + 5 PNG) - 35 entradas
 - [PASS] Nenhuma ilustracao no topo do capitulo ou antes da explicacao - 0 ocorrencias em 35
 - [PASS] Nenhuma ilustracao empilhada - 0 ocorrencias
 - [PASS] HTMLs de distribuicao identicos ao build - {'ABRIR-O-LIVRO-AQUI.html': 525, 'Desvendendo_o_Mundo_da_Analise_de_Dados.html': 525, 'Desvendando_o_Mundo_da_Analise_de_Dados.html': 525}
