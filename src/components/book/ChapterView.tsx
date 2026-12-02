@@ -1,8 +1,10 @@
-﻿import { ArrowLeft, ArrowRight, BookOpenCheck, Check, Circle, Clock3, FileText, HeartHandshake, Lock, Star } from "lucide-react";
+﻿import { ArrowLeft, ArrowRight, BookOpenCheck, Check, Circle, Clock3, ExternalLink, FileText, HeartHandshake, Lock, Star } from "lucide-react";
 import { useState } from "react";
 import type { BookBlock, Chapter, GlossaryEntry } from "@/data/types";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+
+const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/#perfil";
 import { RichText } from "./RichText";
 import { BoxCard } from "./BoxCard";
 import { GlossaryPage } from "./GlossaryPage";
@@ -429,6 +431,17 @@ function AuthorPage({
             onOpenGlossary={onOpenGlossary}
           />
         ))}
+      </div>
+      <div className="mt-8">
+        <a
+          href={PORTFOLIO_URL}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}
+        >
+          <ExternalLink className="h-3.5 w-3.5" />
+          Ver o perfil profissional do autor
+        </a>
       </div>
     </article>
   );
