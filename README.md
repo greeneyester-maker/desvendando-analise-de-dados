@@ -1,4 +1,4 @@
-﻿# Site-Livro - Desvendando o Mundo da Analise de Dados
+# Site-Livro - Desvendando o Mundo da Analise de Dados
 
 Edicao digital interativa do livro de **Jose Cabral**, com a obra completa (Prefacio, Capitulos 1 a 11, Glossario e Sobre o Autor) e a identidade visual do portfolio profissional do autor.
 
@@ -64,8 +64,8 @@ src/
 
 ## Recursos de leitura
 
-- Capa digital com metricas da obra e navegacao rapida pelo sumario
-- Sumario fixo (desktop) / drawer (mobile) com capitulos lidos e progresso
+- Capa digital com metricas da obra e navegacao rapida pelo sumario; botao `BookLogo` (SVG vetorial proprio, currentColor) no cabecalho, no lugar da antiga sigla DA
+- Sumario fixo (desktop) / drawer (mobile) com capitulos lidos e progresso; atalho Inicio / Capa no topo da barra lateral (casinha + texto discreto, oculto abaixo de 480px)
 - **Sumario recolhivel** (modo compacto com bolinhas + tooltips; preferencia salva)
 - Barra de progresso de leitura + tempo estimado por capitulo
 - Seletor de fonte **P / M / G** (persistido)
@@ -88,9 +88,11 @@ src/
 - **Badge PERGUNTA-CHAVE** nos subtitles em forma de pergunta (indicador de estudo discreto)
 - **Modo Foco (ocultar imagens)**: botao no header, persistido em localStorage,
   com card compacto "Ver ilustracao" para revelar figura por figura
-- **Apoiar o autor (Pix)**: modal com QR Code gerado do codigo Copia e Cola
+- **Apoiar o autor (Pix)**: botoes em verde 0B5D3B (hover 08472D) no card de fim de capitulo e na barra lateral; modal com QR Code gerado do codigo Copia e Cola
 - **Sobre o Autor**: bio do autor e botao "Ver o perfil profissional do autor",
-  que abre o portfolio em nova aba
+  que abre o portfolio em nova aba; os demais links do autor (rotulo no cabecalho e no rodape, "Conheca o autor" na capa) apontam todos para https://jose-cabral-perfil-profissional.lovable.app/
+- **Ficha de Direitos Autorais e Aviso Legal** ao final do Prefacio (texto integral do autor)
+  e nota legal compacta no rodape do site
 - **Progresso do leitor**: marcar/desmarcar capitulo como lido, resetar progresso (com confirmacao)
   e, na capa, "Continuar leitura" / "Recomecar do zero"
 - Negrito automatico em subtitulos embutidos antes de dois-pontos
