@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Mapa das 36 ilustracoes oficiais do livro (32 em SVG vetorial + 4 novas em PNG 4K).
  * Arquivos publicos em /images/figuras.
  * Caminhos relativos via import.meta.env.BASE_URL: funcionam em npm run dev
@@ -9,7 +9,6 @@
 const BASE = import.meta.env.BASE_URL;
 
 export const FIGURE_SOURCES: Record<string, string> = {
-  "cap11-fig01-caso-ilustrativo-ia.png": `${BASE}images/figuras/cap11-fig01-caso-ilustrativo-ia.png`,
   "cap02-fig01-star-schema.png": `${BASE}images/figuras/cap02-fig01-star-schema.png`,
   "cap02-fig02-resumo-vs-detalhada.png": `${BASE}images/figuras/cap02-fig02-resumo-vs-detalhada.png`,
   "cap02-fig04-histograma-boxplot.png": `${BASE}images/figuras/cap02-fig04-histograma-boxplot.png`,

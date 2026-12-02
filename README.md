@@ -18,7 +18,7 @@ npm run preview  # servir o build localmente
 ```
 
 > O build gera **um unico `dist/index.html`** (JS + CSS inline, caminhos relativos) mais a pasta
-> `dist/images/figuras/` com as 35 ilustracoes (30 SVGs + 5 PNGs 4K, referenciados via `import.meta.env.BASE_URL`).
+> `dist/images/figuras/` com as 34 ilustracoes (30 SVGs + 4 PNGs 4K, referenciados via `import.meta.env.BASE_URL`).
 > A copia pronta para duplo-clique esta na raiz do projeto: `ABRIR-O-LIVRO-AQUI.html`
 > (mantenha a pasta `images/` ao lado do HTML — as ilustracoes sao carregadas por caminho relativo).
 > Publicar: arraste a pasta `dist/` para Vercel/Netlify/GitHub Pages.
@@ -37,9 +37,9 @@ npm run preview  # servir o build localmente
 src/
   data/
     bookData.ts        # obra completa (Prefacio, 11 capitulos, Glossario, Sobre o Autor)
-    figures.ts         # mapa das 35 ilustracoes (caminhos via import.meta.env.BASE_URL)
+    figures.ts         # mapa das 34 ilustracoes (caminhos via import.meta.env.BASE_URL)
     types.ts           # tipos do livro
-  public/images/figuras/  # 35 ilustracoes oficiais: 30 SVGs + 5 PNGs 4K (servidos como arquivos)
+  public/images/figuras/  # 34 ilustracoes oficiais: 30 SVGs + 4 PNGs 4K (servidos como arquivos)
   components/
     book/              # Header, Sidebar, ChapterView, HeroCover, GlossaryPage,
                       # SearchDialog, BoxCard, ChecklistBlock, BookFigure, PixModal...
@@ -50,7 +50,7 @@ src/
                     # aprendaMaisStore (anotacoes da secao Aprenda Mais)
   public/
     audios/          # 12 audios-resumo (M4A) mapeados em ChapterAudioPlayer
-    images/figuras/  # 35 ilustracoes oficiais (30 SVGs + 5 PNGs 4K)
+    images/figuras/  # 34 ilustracoes oficiais (30 SVGs + 4 PNGs 4K)
 ```
 
 ## Atualizar as ilustracoes
@@ -81,7 +81,7 @@ src/
 - **Secao "Aprenda Mais: Da Leitura a Pratica"** (`#/aprenda-mais`, entre o Capitulo 11 e o
   Glossario): 4 perguntas de reflexao com anotacoes salvas no navegador (localStorage),
   botoes de copiar/limpar, e os topicos de revisao, cenario e plano 30-60-90 dias
-- **35 ilustracoes oficiais** (30 SVGs + 5 PNGs 4K) no ritmo editorial didatico: pergunta-chave em destaque,
+- **34 ilustracoes oficiais** (30 SVGs + 4 PNGs 4K) no ritmo editorial didatico: pergunta-chave em destaque,
   fundamentacao e ilustracao ao final do bloco, com **explicacao pratica** e
   **pergunta de fixacao** na legenda, quadro de fundo branco (mesmo no modo escuro)
   e lightbox de zoom (100/150/200%)

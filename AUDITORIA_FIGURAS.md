@@ -1,7 +1,7 @@
 # Auditoria - Ilustracoes do Site-Livro
 
 **Obra:** Desvendando o Mundo da Analise de Dados - Jose Cabral  
-**Escopo:** 35 ilustracoes oficiais (30 SVG + 5 PNG 4K; 3 por capitulo, Cap. 2 com 6 e Cap. 9 com 2; Prefacio sem imagens)  
+**Escopo:** 34 ilustracoes oficiais (30 SVG + 4 PNG 4K; 3 por capitulo, Cap. 2 com 6, Cap. 9 e Cap. 11 com 2; Prefacio sem imagens)  
 **Ritmo editorial:** pergunta-chave em destaque -> fundamentacao -> ilustracao ao final do bloco, com explicacao pratica e pergunta de fixacao na legenda
 
 ## 1. Status por ilustracao
@@ -40,25 +40,24 @@
 | 30 | `fig-10-01-arquitetura-ia-bi-camada-semantica.svg` | Cap. 10 | apos o paragrafo | Como a inteligência artificial funciona dentro do BI: os cinco passos  | OK |
 | 31 | `fig-10-02-cinco-testes-governanca-ia.svg` | Cap. 10 | apos o paragrafo | Os cinco testes rápidos antes de confiar em uma resposta de IA e os ci | OK |
 | 32 | `fig-10-03-autonomia-agentes-plano-90-dias.svg` | Cap. 10 | apos o quadro | Graduação de autonomia de agentes de IA por risco e o roteiro prático  | OK |
-| 33 | `cap11-fig01-caso-ilustrativo-ia.png` | Cap. 11 | apos o paragrafo | Figura 11.3. Caso ilustrativo (2025): redução de 12 horas para 40 minu | OK |
-| 34 | `fig-11-01-ia-vs-humano-fronteira-valor.svg` | Cap. 11 | apos o paragrafo | A nova divisão do trabalho na análise de dados: tarefas operacionais a | OK |
-| 35 | `fig-11-02-perfil-t-analista-futuro.svg` | Cap. 11 | apos o paragrafo | O Perfil T do analista do futuro: profundidade técnica sustentando a a | OK |
+| 33 | `fig-11-01-ia-vs-humano-fronteira-valor.svg` | Cap. 11 | apos o paragrafo | A nova divisão do trabalho na análise de dados: tarefas operacionais a | OK |
+| 34 | `fig-11-02-perfil-t-analista-futuro.svg` | Cap. 11 | apos o paragrafo | O Perfil T do analista do futuro: profundidade técnica sustentando a a | OK |
 
 ## 2. Verificacoes automatizadas
 
-- [PASS] Total de ilustracoes - 35/35 (30 SVG + 5 PNG 4K)
-- [PASS] Distribuicao por capitulo (3 por capitulo; 2 no Cap. 9; 0 no Prefacio) - {'capitulo-1': 3, 'capitulo-2': 6, 'capitulo-3': 3, 'capitulo-4': 3, 'capitulo-5': 3, 'capitulo-6': 3, 'capitulo-7': 3, 'capitulo-8': 3, 'capitulo-9': 2, 'capitulo-10': 3, 'capitulo-11': 3}
+- [PASS] Total de ilustracoes - 34/34 (30 SVG + 4 PNG 4K)
+- [PASS] Distribuicao por capitulo (3 por capitulo; 2 no Cap. 9; 0 no Prefacio) - {'capitulo-1': 3, 'capitulo-2': 6, 'capitulo-3': 3, 'capitulo-4': 3, 'capitulo-5': 3, 'capitulo-6': 3, 'capitulo-7': 3, 'capitulo-8': 3, 'capitulo-9': 2, 'capitulo-10': 3, 'capitulo-11': 2}
 - [PASS] Prefacio sem ilustracoes - 0 figuras
-- [PASS] Toda ilustracao tem legenda + explicacao pratica + pergunta de fixacao - 35/35 blocos completos
+- [PASS] Toda ilustracao tem legenda + explicacao pratica + pergunta de fixacao - 34/34 blocos completos
 - [PASS] Legendas em formato valido (travessao ou ponto) - formato invalido: 0
 - [PASS] Textos (legenda/explicacao/pergunta) acentuados - ok
-- [PASS] Todos os arquivos referenciados existem em public/images/figuras - 35/35
+- [PASS] Todos os arquivos referenciados existem em public/images/figuras - 34/34
 - [PASS] Sem arquivos orfaos em public/images/figuras - 0
-- [PASS] Sem ilustracoes duplicadas - 35 unicos
+- [PASS] Sem ilustracoes duplicadas - 34 unicos
 - [PASS] SVGs referenciados = SVGs em public/ = SVGs da fonte oficial - referenciados: 30 | public: 30 | fonte oficial: 32
-- [PASS] PNGs 4K referenciados = PNGs em public/ - 5 novos PNGs 4K
-- [PASS] figures.ts cobre os 35 arquivos com BASE_URL (30 SVG + 5 PNG) - 35 entradas
-- [PASS] Nenhuma ilustracao no topo do capitulo ou antes da explicacao - 0 ocorrencias em 35
+- [PASS] PNGs 4K referenciados = PNGs em public/ - 4 novos PNGs 4K
+- [PASS] figures.ts cobre os 34 arquivos com BASE_URL (30 SVG + 4 PNG) - 34 entradas
+- [PASS] Nenhuma ilustracao no topo do capitulo ou antes da explicacao - 0 ocorrencias em 34
 - [PASS] Nenhuma ilustracao empilhada - 0 ocorrencias
 - [PASS] HTMLs de distribuicao identicos ao build - {'ABRIR-O-LIVRO-AQUI.html': 526, 'Desvendendo_o_Mundo_da_Analise_de_Dados.html': 526, 'Desvendando_o_Mundo_da_Analise_de_Dados.html': 526}
 - [PASS] Pasta images/ ao lado dos HTMLs de distribuicao - 30 SVGs + 5 PNGs 4K em cada copia
@@ -83,21 +82,22 @@
 - **Capitulo 8:** lista completa dos 5 Porques (Observacao + 5 camadas ate a causa raiz) e Figura 8.2 substituida pelo PNG 4K `cap08-fig02-5-porques.png`
 - **Capitulo 11:** box do piloto de IA reclassificado como Caso Ilustrativo (Hipotetico) com texto atualizado para 2025; Figura 11.3 em PNG 4K (`cap11-fig01-caso-ilustrativo-ia.png`)
 - **Sobre o Autor:** bio reescrita a partir do portfolio profissional do autor (trajetoria completa, resultados mensurados e autoria do livro) e botao "Ver o perfil profissional do autor" ligado ao portfolio
+- **Retirada (02/12/2026):** removida a Figura 11.3 (`cap11-fig01-caso-ilustrativo-ia.png`, caso ilustrativo 2025) a pedido do autor - o box do caso permanece no Capitulo 11, que fica com as figuras 11.1 e 11.2
 - `BookFigureWrapper` aceita os dois formatos de legenda (travessao e ponto); builder aplica as edicoes de texto ANTES de inserir figuras (evita o fallback que jogava a nova Figura 2.1 no topo do capitulo)
 - Ancoras das 32 ilustracoes recuperadas do texto integral (acentuacao exata): fim do fallback que jogava figuras para o topo do capitulo
 - Legenda em 3 micro-blocos: **Titulo** (font-semibold), **Explicacao pratica** (text-muted) e **Pergunta de fixacao** (italica)
 - Quadro da ilustracao com fundo branco obrigatorio (inclusive no modo escuro), proporcao 13/6.9 e object-fit contain
 - Botao **Modo Foco (ocultar imagens)** no header, persistido em localStorage, com card compacto 'Ver ilustracao'
 - Badge **PERGUNTA-CHAVE** (borda lateral na cor primaria) nos subtitles em forma de pergunta
-- Imagens servidas de `public/images/figuras/` via `import.meta.env.BASE_URL` (HTML de ~532 KB + 30 SVGs e 5 PNGs 4K ao lado)
+- Imagens servidas de `public/images/figuras/` via `import.meta.env.BASE_URL` (HTML de ~532 KB + 30 SVGs e 4 PNGs 4K ao lado)
 - Player de audio-resumo no Prefacio e nos 11 capitulos (`ChapterAudioPlayer.tsx`, audios em `public/audios/`)
 - Secao "Aprenda Mais: Da Leitura a Pratica" entre o Capitulo 11 e o Glossario (`QuestionBlock.tsx`, anotacoes salvas em localStorage)
 
 ## 4. Build e validacao em navegador
 
 - `npm run build` (tsc + vite): **zero erros**
-- 35/35 ilustracoes carregando, sendo 5 em 4K (validado capitulo por capitulo no navegador, com zoom/lightbox nas novas imagens)
+- 34/34 ilustracoes carregando, sendo 4 em 4K (validado capitulo por capitulo no navegador, com zoom/lightbox nas novas imagens)
 - Dark mode: quadro `rgb(255,255,255)` preservado, sem overflow horizontal
-- Modo Foco: oculta as 35 ilustracoes, persiste apos recarregar a pagina, revela figura por figura
+- Modo Foco: oculta as 34 ilustracoes, persiste apos recarregar a pagina, revela figura por figura
 - Lightbox de zoom (100/150/200%) inalterado
 - HTMLs de distribuicao com MD5 identico ao `dist/index.html`
