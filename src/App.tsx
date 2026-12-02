@@ -257,7 +257,6 @@ export default function App() {
         onOpenSearch={() => setSearchOpen(true)}
         onOpenMenu={() => setDrawerOpen(true)}
         progress={progress}
-        onHome={goHome}
         onOpenPix={() => setPixOpen(true)}
       />
 

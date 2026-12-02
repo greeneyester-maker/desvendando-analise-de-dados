@@ -5,6 +5,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   HeartHandshake,
+  Home,
   PanelLeftClose,
   PanelLeftOpen,
   RotateCcw,
@@ -72,7 +73,17 @@ export function Sidebar({
         <button
           type="button"
           onClick={onHome}
-          className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground transition-opacity hover:opacity-90"
+          className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          title="Início / Capa"
+          aria-label="Início / Capa"
+        >
+          <Home className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={onHome}
+          className="mt-2 flex h-9 w-9 items-center justify-center rounded-md bg-primary text-primary-foreground transition-opacity hover:opacity-90"
           title="Voltar à capa do livro"
           aria-label="Voltar à capa do livro"
         >
@@ -145,6 +156,17 @@ export function Sidebar({
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 pb-4 pt-6">
+        <div className="mb-3 flex">
+          <button
+            type="button"
+            onClick={onHome}
+            className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            title="Início / Capa"
+            aria-label="Início / Capa"
+          >
+            <Home className="h-3.5 w-3.5" />
+          </button>
+        </div>
         <div className="flex items-start justify-between gap-2">
           <button
             type="button"

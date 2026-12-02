@@ -1,4 +1,5 @@
-import { ExternalLink, Eye, EyeOff, Home, Menu, Moon, Search, Sun, Type } from "lucide-react";
+import { ExternalLink, Eye, EyeOff, Menu, Moon, Search, Sun, Type } from "lucide-react";
+import { BookLogo } from "@/components/book/BookLogo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Progress } from "@/components/ui/progress";
@@ -18,7 +19,6 @@ interface HeaderProps {
   onOpenSearch: () => void;
   onOpenMenu: () => void;
   progress: number;
-  onHome: () => void;
   onOpenPix: () => void;
 }
 
@@ -30,7 +30,6 @@ export function Header({
   onOpenSearch,
   onOpenMenu,
   progress,
-  onHome,
   onOpenPix,
 }: HeaderProps) {
   const focus = useFocusMode();
@@ -49,7 +48,7 @@ export function Header({
 
         <a href="#/" className="flex min-w-0 items-center gap-2">
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <span className="text-[11px] font-extrabold">DA</span>
+            <BookLogo className="h-[18px] w-[18px]" />
           </span>
           <span className="hidden min-w-0 flex-col leading-none sm:flex">
             <span className="truncate text-[13px] font-extrabold tracking-tight">
@@ -63,17 +62,9 @@ export function Header({
 
         <div className="flex-1" />
 
-        {/* Home · Apoiar o autor · Buscar — grupo alinhado, compacto no mobile */}
+        {/* Apoiar o autor · Buscar — grupo alinhado, compacto no mobile */}
+        {/* (o atalho "Início / Capa" migrou para o topo da barra lateral) */}
         <div className="flex items-center gap-1.5">
-          <Button
-            variant="ghost"
-            size="iconSm"
-            onClick={onHome}
-            aria-label="Página inicial"
-            title="Página inicial (capa)"
-          >
-            <Home className="h-4 w-4" />
-          </Button>
           <SupportButton compact onSupport={onOpenPix} />
           <button
             type="button"
@@ -97,11 +88,11 @@ export function Header({
         </div>
 
         <div
-          className="hidden items-center gap-0.5 rounded-md border border-border p-0.5 sm:flex"
+          className="flex shrink-0 items-center gap-0.5 rounded-md border border-border p-0.5"
           role="group"
           aria-label="Tamanho da fonte"
         >
-          <span className="px-1 text-muted-foreground">
+          <span className="hidden px-1 text-muted-foreground sm:block">
             <Type className="h-3.5 w-3.5" />
           </span>
           {(["p", "m", "g"] as FontSize[]).map((s) => (
