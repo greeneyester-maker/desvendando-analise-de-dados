@@ -827,9 +827,9 @@ export const BOOK: Book = {
       number: null,
       label: "Sobre o Autor",
       title: "Sobre o Autor",
-      wordCount: 125, readingMinutes: 1,
+      wordCount: 180, readingMinutes: 1,
       blocks: [
-        { type: 'paragraph', id: "sobre-o-autor-b1", text: "José Cabral é coordenador de Inteligência Comercial, com mais de dez anos dedicados a BI e Analytics (2012–2025 — treze anos). Atuou na Newell Brands (2012–2017, cinco anos) e na Stanley Black & Decker (2017–2025, oito anos), onde implementou o Power BI corporativo, criou o Daily Sales, relatório comercial que se tornou a versão única da verdade da empresa e liderou a entrega de dados e análises conectando áreas de negócio a equipes globais. É graduado em Gestão de Marketing (UNIP), tem extensão executiva em Big Data e Information Technology (FIA) e cursa pós-graduação em Marketing Digital e E-commerce (Master D, Coimbra). Combina rigor técnico com um olhar de design e de comunicação, e dedica-se a ajudar profissionais e equipes a transformar dados em decisões." },
+        { type: 'paragraph', id: "sobre-o-autor-b1", text: "José Cabral é coordenador de Inteligência Comercial, com mais de dez anos dedicados a BI e Analytics e uma trajetória que começou nas operações comerciais - Bristol-Myers Squibb (2005-2006) e Kimberly-Clark (2006-2012), analisando sell-in e sell-out em vendas B2B. Na Newell Brands (2012-2017), foi analista de BI LATAM e de marketing de canal; na Stanley Black & Decker (2017-2025), percorreu três funções - analista de BI sênior/pleno, coordenador de BI e inteligência de mercado e coordenador de BI, Analytics e Data Delivery -, implementando o Power BI corporativo, criando o Daily Sales, conduzindo a migração para o SAP S/4HANA e desenvolvendo o Sales Cockpit para mais de 400 representantes, sempre conectado a equipes globais nos EUA, na Índia e na América Latina. Seu trabalho devolveu cerca de 50 horas semanais à análise e ajudou a recuperar mais de 1.500 clientes por ano. É graduado em Gestão de Marketing (UNIP), tem extensão executiva em Big Data e Information Technology (FIA), cursa pós-graduação em Marketing Digital e E-commerce (Master D, Coimbra) e é autor de Desvendando o Mundo da Análise de Dados." },
       ],
       notes: [],
     },
