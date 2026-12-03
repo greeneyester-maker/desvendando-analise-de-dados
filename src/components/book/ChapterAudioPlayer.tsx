@@ -22,7 +22,10 @@ interface ChapterAudioEntry {
 const BASE = import.meta.env.BASE_URL;
 
 export const CHAPTER_AUDIO: Record<string, ChapterAudioEntry> = {
-  prefacio: { resumo: `${BASE}audios/Analise de Dados_00prefacio.m4a` },
+  prefacio: {
+    resumo: `${BASE}audios/Analise de Dados_00prefacio.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_prefacio.m4a`,
+  },
   "capitulo-1": {
     resumo: `${BASE}audios/Analise de Dados_cap01.m4a`,
     podcast: `${BASE}audios/podcast_analise_dados_01.m4a`,
@@ -59,15 +62,14 @@ export const CHAPTER_AUDIO: Record<string, ChapterAudioEntry> = {
     resumo: `${BASE}audios/Analise de Dados_cap09.m4a`,
     podcast: `${BASE}audios/podcast_analise_dados_09.m4a`,
   },
-  // Capitulo 11: quando o podcast for salvo em public/audios, basta
-  // descomentar a linha do capitulo.
+  // Capitulo 11: podcast liberado (arquivo salvo em public/audios).
   "capitulo-10": {
     resumo: `${BASE}audios/Analise de Dados_cap10.m4a`,
     podcast: `${BASE}audios/podcast_analise_dados_10.m4a`,
   },
   "capitulo-11": {
     resumo: `${BASE}audios/Analise de Dados_cap11.m4a`,
-    // podcast: `${BASE}audios/podcast_analise_dados_11.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_11.m4a`,
   },
 };
 

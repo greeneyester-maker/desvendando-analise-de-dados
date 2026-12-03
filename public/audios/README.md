@@ -25,6 +25,7 @@ Os áudios já estão nesta pasta. O mapa em
 
 | Seção do site | Arquivo |
 |---|---|
+| Prefácio | `podcast_analise_dados_prefacio.m4a` |
 | Capítulo 1 | `podcast_analise_dados_01.m4a` |
 | Capítulo 2 | `podcast_analise_dados_02.m4a` |
 | Capítulo 3 | `podcast_analise_dados_03.m4a` |
@@ -34,17 +35,21 @@ Os áudios já estão nesta pasta. O mapa em
 | Capítulo 7 | `podcast_analise_dados_07.m4a` |
 | Capítulo 8 | `podcast_analise_dados_08.m4a` |
 | Capítulo 9 | `podcast_analise_dados_09.m4a` |
+| Capítulo 10 | `podcast_analise_dados_10.m4a` |
+| Capítulo 11 | `podcast_analise_dados_11.m4a` |
 
-Faltam os podcasts dos capítulos 10 e 11 (e não há podcast do Prefácio).
-Nesses casos o player mostra a pílula **Podcast** desabilitada, com o título
-"Podcast deste capítulo em breve" — a interface não quebra.
+Nota: o podcast do Prefácio é o antigo áudio-resumo do prefácio (versão longa),
+reaproveitado quando o resumo do prefácio foi regravado (versão curta, < 2 min).
 
-### Como liberar os podcasts 10 e 11
+Se uma seção ficar sem podcast, o player mostra a pílula **Podcast** desabilitada,
+com o título "Podcast deste capítulo em breve" — a interface não quebra.
 
-1. Salve os arquivos nesta pasta com os nomes
-   `podcast_analise_dados_10.m4a` e `podcast_analise_dados_11.m4a`.
-2. Descomente a linha `podcast:` dos respectivos capítulos no mapa
-   `CHAPTER_AUDIO` (em `src/components/book/ChapterAudioPlayer.tsx`).
+### Como adicionar um podcast novo
+
+1. Salve o arquivo nesta pasta com o nome no padrão
+   `podcast_analise_dados_NN.m4a` (ou `..._prefacio.m4a`).
+2. Adicione/ajuste a linha `podcast:` da respectiva seção no mapa `CHAPTER_AUDIO`
+   (em `src/components/book/ChapterAudioPlayer.tsx`).
 3. Rode `npm run build`.
 
 Notas:
