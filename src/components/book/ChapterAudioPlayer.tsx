@@ -1,30 +1,80 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Headphones, Pause, Play } from "lucide-react";
+import { Headphones, Mic, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const SPEEDS = [1, 1.25, 1.5, 2] as const;
 
+type Faixa = "resumo" | "podcast";
+
+interface ChapterAudioEntry {
+  /** Sintese rapida do capitulo (< 2 min). */
+  resumo: string;
+  /** Conversa com exemplos e metaforas extras; ausente enquanto o arquivo nao existe. */
+  podcast?: string;
+}
+
 /**
- * Player do audio-resumo do capitulo.
+ * Player do audio do capitulo (resumo + podcast).
  * Arquivos em public/audios; caminhos via import.meta.env.BASE_URL (GitHub Pages).
  * Sem arquivo (ou falha de carregamento): aviso discreto no lugar dos controles.
  */
 
 const BASE = import.meta.env.BASE_URL;
 
-export const CHAPTER_AUDIO: Record<string, string> = {
-  prefacio: `${BASE}audios/Analise de Dados_00prefacio.m4a`,
-  "capitulo-1": `${BASE}audios/Analise de Dados_cap01.m4a`,
-  "capitulo-2": `${BASE}audios/Analise de Dados_cap02.m4a`,
-  "capitulo-3": `${BASE}audios/Analise de Dados_cap03.m4a`,
-  "capitulo-4": `${BASE}audios/Analise de Dados_cap04.m4a`,
-  "capitulo-5": `${BASE}audios/Analise de Dados_cap05.m4a`,
-  "capitulo-6": `${BASE}audios/Analise de Dados_cap06.m4a`,
-  "capitulo-7": `${BASE}audios/Analise de Dados_cap07.m4a`,
-  "capitulo-8": `${BASE}audios/Analise de Dados_cap08.m4a`,
-  "capitulo-9": `${BASE}audios/Analise de Dados_cap09.m4a`,
-  "capitulo-10": `${BASE}audios/Analise de Dados_cap10.m4a`,
-  "capitulo-11": `${BASE}audios/Analise de Dados_cap11.m4a`,
+export const CHAPTER_AUDIO: Record<string, ChapterAudioEntry> = {
+  prefacio: { resumo: `${BASE}audios/Analise de Dados_00prefacio.m4a` },
+  "capitulo-1": {
+    resumo: `${BASE}audios/Analise de Dados_cap01.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_01.m4a`,
+  },
+  "capitulo-2": {
+    resumo: `${BASE}audios/Analise de Dados_cap02.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_02.m4a`,
+  },
+  "capitulo-3": {
+    resumo: `${BASE}audios/Analise de Dados_cap03.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_03.m4a`,
+  },
+  "capitulo-4": {
+    resumo: `${BASE}audios/Analise de Dados_cap04.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_04.m4a`,
+  },
+  "capitulo-5": {
+    resumo: `${BASE}audios/Analise de Dados_cap05.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_05.m4a`,
+  },
+  "capitulo-6": {
+    resumo: `${BASE}audios/Analise de Dados_cap06.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_06.m4a`,
+  },
+  "capitulo-7": {
+    resumo: `${BASE}audios/Analise de Dados_cap07.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_07.m4a`,
+  },
+  "capitulo-8": {
+    resumo: `${BASE}audios/Analise de Dados_cap08.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_08.m4a`,
+  },
+  "capitulo-9": {
+    resumo: `${BASE}audios/Analise de Dados_cap09.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_09.m4a`,
+  },
+  // Capitulo 11: quando o podcast for salvo em public/audios, basta
+  // descomentar a linha do capitulo.
+  "capitulo-10": {
+    resumo: `${BASE}audios/Analise de Dados_cap10.m4a`,
+    podcast: `${BASE}audios/podcast_analise_dados_10.m4a`,
+  },
+  "capitulo-11": {
+    resumo: `${BASE}audios/Analise de Dados_cap11.m4a`,
+    // podcast: `${BASE}audios/podcast_analise_dados_11.m4a`,
+  },
+};
+
+/** Legenda de apoio exibida abaixo do seletor de faixas. */
+const SUBTITULO: Record<Faixa, string> = {
+  resumo: "Síntese rápida do capítulo (< 2 min)",
+  podcast: "Conversa com exemplos e metáforas extras",
 };
 
 /** Player ativo no momento: ao montar um novo, o anterior e pausado (sem sons sobrepostos). */
@@ -43,18 +93,27 @@ function fmt(seconds: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+const PILL_BASE =
+  "flex min-h-9 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
 interface ChapterAudioPlayerProps {
   chapterId: string;
 }
 
 export function ChapterAudioPlayer({ chapterId }: ChapterAudioPlayerProps) {
-  const src = CHAPTER_AUDIO[chapterId];
+  const entry = CHAPTER_AUDIO[chapterId];
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const primeira = useRef(true);
+  const [faixa, setFaixa] = useState<Faixa>("resumo");
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speed, setSpeed] = useState<number>(1);
   const [failed, setFailed] = useState(false);
+
+  const isPodcast = faixa === "podcast";
+  const src = isPodcast ? entry?.podcast : entry?.resumo;
+  const podcastEmBreve = !entry?.podcast;
 
   // Pausa ao desmontar (troca de capitulo / saida da pagina) e libera o registro.
   useEffect(() => {
@@ -64,6 +123,28 @@ export function ChapterAudioPlayer({ chapterId }: ChapterAudioPlayerProps) {
       if (activeAudio === el) activeAudio = null;
     };
   }, []);
+
+  // Troca de faixa: pausa o audio atual, zera tempo/duracao e adota a nova
+  // fonte (a src do <audio> ja foi atualizada pelo React). Nunca dispara autoplay.
+  useEffect(() => {
+    if (primeira.current) {
+      primeira.current = false;
+      return;
+    }
+    const el = audioRef.current;
+    setPlaying(false);
+    setCurrent(0);
+    setDuration(0);
+    setFailed(false);
+    if (!el) return;
+    el.pause();
+    try {
+      el.currentTime = 0;
+    } catch {
+      /* alguns navegadores nao aceitam currentTime antes dos metadados */
+    }
+    el.load();
+  }, [faixa]);
 
   const fail = useCallback(() => {
     const el = audioRef.current;
@@ -106,28 +187,60 @@ export function ChapterAudioPlayer({ chapterId }: ChapterAudioPlayerProps) {
     [duration],
   );
 
-  if (!src || failed) {
+  if (!entry || !src || failed) {
     return (
       <div className="mt-6 flex items-center gap-2.5 rounded-lg border border-dashed border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
         <Headphones className="h-4 w-4 shrink-0" />
-        <span>Áudio resumo em breve</span>
+        <span>{isPodcast ? "Podcast em breve" : "Áudio resumo em breve"}</span>
       </div>
     );
   }
 
   const pct = duration > 0 ? Math.min(100, (current / duration) * 100) : 0;
+  const labelFaixa = isPodcast ? "podcast" : "áudio resumo";
 
   return (
     <section className="mt-6 rounded-lg border border-border bg-card/60 px-4 py-3">
-      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-        <Headphones className="h-3.5 w-3.5" />
-        {chapterId === "prefacio" ? "Ouça o resumo do prefácio" : "Ouça o resumo deste capítulo"}
+      <div className="grid grid-cols-2 gap-1.5" role="group" aria-label="Formato do áudio">
+        <button
+          type="button"
+          onClick={() => setFaixa("resumo")}
+          aria-pressed={!isPodcast}
+          className={cn(
+            PILL_BASE,
+            isPodcast
+              ? "border border-border bg-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+              : "bg-primary text-primary-foreground",
+          )}
+        >
+          <Headphones className="h-3.5 w-3.5" />
+          Resumo
+        </button>
+        <button
+          type="button"
+          onClick={() => setFaixa("podcast")}
+          aria-pressed={isPodcast}
+          disabled={podcastEmBreve}
+          title={podcastEmBreve ? "Podcast deste capítulo em breve" : "Ouvir o podcast do capítulo"}
+          className={cn(
+            PILL_BASE,
+            podcastEmBreve && "cursor-not-allowed border border-dashed border-border opacity-60",
+            !podcastEmBreve &&
+              (isPodcast
+                ? "bg-primary text-primary-foreground"
+                : "border border-border bg-transparent text-muted-foreground hover:bg-accent hover:text-accent-foreground"),
+          )}
+        >
+          <Mic className="h-3.5 w-3.5" />
+          Podcast
+        </button>
       </div>
-      <div className="mt-2 flex items-center gap-3">
+      <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{SUBTITULO[faixa]}</p>
+      <div className="mt-3 flex items-center gap-3">
         <button
           type="button"
           onClick={toggle}
-          aria-label={playing ? "Pausar áudio resumo" : "Ouvir áudio resumo"}
+          aria-label={playing ? `Pausar ${labelFaixa}` : `Ouvir ${labelFaixa}`}
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}

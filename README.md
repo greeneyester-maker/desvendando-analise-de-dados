@@ -49,7 +49,7 @@ src/
                     # focusMode (Modo Foco persistido em localStorage),
                     # aprendaMaisStore (anotacoes da secao Aprenda Mais)
   public/
-    audios/          # 12 audios-resumo (M4A) mapeados em ChapterAudioPlayer
+    audios/          # 13 audios-resumo + 9 podcasts (M4A) mapeados em ChapterAudioPlayer
     images/figuras/  # 34 ilustracoes oficiais (30 SVGs + 4 PNGs 4K)
 ```
 
@@ -74,9 +74,14 @@ src/
 - **Checklists** dos quadros "Desafio do Analista" com progresso salvo no navegador
 - **Busca global** (`Ctrl+K`) em todos os capitulos e no glossario, com salto ao trecho
 - Navegacao "Capitulo Anterior / Proximo Capitulo"
-- **Player de audio-resumo** no Prefacio e em cada capitulo (abaixo do titulo, antes do texto):
-  play/pause, barra clicavel, tempo atual/duracao e velocidade 1x/1.25x/1.5x/2x.
-  Pausa sozinho ao trocar de capitulo; sem arquivo, mostra "Audio resumo em breve".
+- **Player de audio** no Prefacio e em cada capitulo (abaixo do titulo, antes do texto),
+  com seletor segmentado **Resumo / Podcast** (grid 1fr 1fr, area de toque de 36px) e
+  linha de apoio discreta ("Sintese rapida do capitulo (< 2 min)" / "Conversa com exemplos
+  e metaforas extras"). Troca de faixa pausa o audio anterior, zera o tempo e atualiza a
+  duracao — sem autoplay. Controles: play/pause, barra clicavel, tempo atual/duracao e
+  velocidade 1x/1.25x/1.5x/2x. Pausa sozinho ao trocar de capitulo; capitulo sem podcast
+  (Prefacio, 10 e 11) mostra a pilula Podcast desabilitada; sem arquivo, mostra o aviso
+  "Audio resumo em breve" / "Podcast em breve".
   Arquivos em `public/audios/` (ver o README da pasta)
 - **Secao "Aprenda Mais: Da Leitura a Pratica"** (`#/aprenda-mais`, entre o Capitulo 11 e o
   Glossario): 4 perguntas de reflexao com anotacoes salvas no navegador (localStorage),
