@@ -54,7 +54,7 @@ export function GlossaryPage({ glossary, focusTerm }: GlossaryPageProps) {
       <header className="border-b border-border pb-6">
         <Badge variant="accent">Apêndice</Badge>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Glossário</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
           Todos os termos marcados com asterisco (*) ao longo dos 11 capítulos, com as definições
           oficiais da obra. {glossary.length} termos.
         </p>
@@ -85,7 +85,7 @@ export function GlossaryPage({ glossary, focusTerm }: GlossaryPageProps) {
       </header>
 
       {filtered.length === 0 ? (
-        <p className="mt-10 text-center text-sm text-muted-foreground">
+        <p className="mt-10 text-center text-base text-muted-foreground">
           Nenhum termo encontrado para “{query}”.
         </p>
       ) : (
@@ -105,7 +105,7 @@ export function GlossaryPage({ glossary, focusTerm }: GlossaryPageProps) {
                   isFocus ? "border-primary ring-2 ring-primary/30" : "border-border",
                 )}
               >
-                <dt className="text-sm font-bold text-primary">{g.term}</dt>
+                <dt className="text-base font-bold text-primary">{g.term}</dt>
                 <dd className="mt-1 text-[0.9rem] leading-relaxed text-muted-foreground">
                   {g.definition}
                 </dd>
