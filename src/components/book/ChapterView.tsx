@@ -15,6 +15,7 @@ import { QuestionBlock } from "./QuestionBlock";
 import { CHAPTER_AUDIO, ChapterAudioPlayer } from "./ChapterAudioPlayer";
 import { FIGURE_SOURCES } from "@/data/figures";
 import { PixModal } from "./PixModal";
+import { ShareButton } from "./ShareButton";
 import { cn } from "@/lib/utils";
 import { isChapterLocked } from "@/lib/pix";
 
@@ -81,6 +82,9 @@ export function ChapterView({
   return (
     <article className="min-w-0 pb-10">
       <ChapterHeader chapter={chapter} />
+      <div className="mt-3 flex justify-end">
+        <ShareButton chapterId={chapter.id} chapterLabel={chapter.label} chapterTitle={chapter.title} />
+      </div>
       {CHAPTER_AUDIO[chapter.id] && (
         <ChapterAudioPlayer key={chapter.id} chapterId={chapter.id} />
       )}
@@ -107,6 +111,9 @@ export function ChapterView({
       />
       <SupportCard onSupport={() => setPixOpen(true)} chapterLabel={chapter.label} />
       <PrevNext prev={prev} next={next} onNavigate={onNavigate} />
+      <div className="mt-6 flex justify-center border-t border-border pt-6">
+        <ShareButton chapterId={chapter.id} chapterLabel={chapter.label} chapterTitle={chapter.title} />
+      </div>
       <PixModal open={pixOpen} onClose={() => setPixOpen(false)} />
     </article>
   );
