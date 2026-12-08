@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Headphones, Mic, Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
-
-const SPEEDS = [1, 1.25, 1.5, 2] as const;
+import { SPEEDS, clearActiveAudio, fmt, pauseActiveAudio, setActiveAudio } from "@/lib/audioBus";
 
 type Faixa = "resumo" | "podcast";
 
@@ -73,27 +72,21 @@ export const CHAPTER_AUDIO: Record<string, ChapterAudioEntry> = {
   },
 };
 
+/**
+ * Audios de faixa unica, fora dos capitulos: a capa (boas-vindas) e o
+ * encerramento (secao "Aprenda Mais"). Ficam aqui para que todos os caminhos
+ * de audio do site continuem neste mesmo arquivo.
+ */
+export const EXTRA_AUDIO: Record<"capa" | "encerramento", string> = {
+  capa: `${BASE}audios/capa_boas_vindas.m4a`,
+  encerramento: `${BASE}audios/encerramento.m4a`,
+};
+
 /** Legenda de apoio exibida abaixo do seletor de faixas. */
 const SUBTITULO: Record<Faixa, string> = {
   resumo: "Síntese rápida do capítulo (< 2 min)",
   podcast: "Conversa com exemplos e metáforas extras",
 };
-
-/** Player ativo no momento: ao montar um novo, o anterior e pausado (sem sons sobrepostos). */
-let activeAudio: HTMLAudioElement | null = null;
-
-function pauseActiveAudio(): void {
-  if (activeAudio && !activeAudio.paused) {
-    activeAudio.pause();
-  }
-}
-
-function fmt(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) seconds = 0;
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
 
 const PILL_BASE =
   "flex min-h-9 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
@@ -122,7 +115,7 @@ export function ChapterAudioPlayer({ chapterId }: ChapterAudioPlayerProps) {
     const el = audioRef.current;
     return () => {
       if (el) el.pause();
-      if (activeAudio === el) activeAudio = null;
+      clearActiveAudio(el);
     };
   }, []);
 
@@ -160,7 +153,7 @@ export function ChapterAudioPlayer({ chapterId }: ChapterAudioPlayerProps) {
     if (!el) return;
     if (el.paused) {
       pauseActiveAudio();
-      activeAudio = el;
+      setActiveAudio(el);
       el.play()
         .then(() => setPlaying(true))
         .catch(() => fail());

@@ -4,6 +4,18 @@ Os áudios já estão nesta pasta. O mapa em
 `src/components/book/ChapterAudioPlayer.tsx` aponta para estes arquivos
 (via `import.meta.env.BASE_URL`, funcionando no GitHub Pages):
 
+## Fora dos capítulos (faixa única, `EXTRA_AUDIO`)
+
+| Seção do site | Arquivo | Onde aparece |
+|---|---|---|
+| Capa | `capa_boas_vindas.m4a` | depois dos botões da capa (boas-vindas do autor) |
+| Aprenda Mais | `encerramento.m4a` | abaixo do título da seção (mensagem final) |
+
+Esses dois tocam no `SimpleAudioPlayer`: play/pause, barra clicável, tempo e
+velocidade 1x/1.25x/1.5x/2x — sem abas Resumo/Podcast, sem autoplay e sem
+sobrepor o áudio de outra seção. Se o arquivo faltar, o cartão mostra
+"Áudio em breve" e a página não quebra.
+
 ## Faixa "Resumo" (síntese rápida, < 2 min)
 
 | Seção do site | Arquivo |

@@ -3,6 +3,11 @@ import type { Chapter } from "@/data/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { BOOK } from "@/data/bookData";
+import { EXTRA_AUDIO } from "./ChapterAudioPlayer";
+import { SimpleAudioPlayer } from "./SimpleAudioPlayer";
+
+/** Ilustração de fundo da capa (public/hero-bg.jpeg), ancorada à direita. */
+const HERO_BG = `${import.meta.env.BASE_URL}hero-bg.jpeg`;
 
 interface HeroCoverProps {
   chapters: Chapter[];
@@ -43,8 +48,10 @@ export function HeroCover({
   return (
     <div className="pb-16">
       {/* capa */}
-      <section className="relative overflow-hidden border-b border-border bg-hero">
-        <div className="mx-auto max-w-5xl px-5 py-16 sm:py-24">
+      <section className="hero-capa relative overflow-hidden border-b border-border bg-hero">
+        {/* ilustração de fundo: decorativa, o véu do CSS garante o contraste do texto */}
+        <img src={HERO_BG} alt="" aria-hidden="true" className="hero-capa-img" decoding="async" />
+        <div className="relative z-10 mx-auto max-w-5xl px-5 py-16 sm:py-24">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="accent">Livro · Business Intelligence · Dados · Estratégia</Badge>
             <Badge variant="outline">São Paulo, 2026</Badge>
@@ -103,6 +110,16 @@ export function HeroCover({
             >
               Conheça o autor →
             </a>
+          </div>
+
+          {/* boas-vindas em áudio: depois dos botões, na área de leitura segura */}
+          <div className="mt-8 max-w-md">
+            <SimpleAudioPlayer
+              className="mt-0"
+              src={EXTRA_AUDIO.capa}
+              titulo="Boas-vindas do autor"
+              legenda="Mensagem de abertura — ouça antes de começar a leitura"
+            />
           </div>
         </div>
       </section>

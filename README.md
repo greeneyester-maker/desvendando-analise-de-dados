@@ -49,7 +49,9 @@ src/
                     # focusMode (Modo Foco persistido em localStorage),
                     # aprendaMaisStore (anotacoes da secao Aprenda Mais)
   public/
-    audios/          # 13 audios-resumo + 12 podcasts (M4A) mapeados em ChapterAudioPlayer
+    audios/          # 13 audios-resumo + 12 podcasts (M4A) + capa e encerramento,
+                     # todos mapeados em ChapterAudioPlayer (EXTRA_AUDIO / CHAPTER_AUDIO)
+    hero-bg.jpeg     # ilustracao de fundo da capa (camada decorativa + veu no CSS)
     images/figuras/  # 34 ilustracoes oficiais (30 SVGs + 4 PNGs 4K)
 ```
 
@@ -65,6 +67,8 @@ src/
 ## Recursos de leitura
 
 - Capa digital com metricas da obra e navegacao rapida pelo sumario; botao `BookLogo` (SVG vetorial proprio, currentColor) no cabecalho, no lugar da antiga sigla DA
+- **Ilustracao de fundo na capa** (`public/hero-bg.jpeg`, 1344x756): camada decorativa ancorada a direita, com veu graduado que funde a imagem no fundo da capa e protege o texto nos temas claro/escuro, no tablet e no mobile (regras `.hero-capa` em `src/index.css`)
+- **Boas-vindas em audio na capa** e **encerramento em audio no fim do livro** (secao "Aprenda Mais", abaixo do titulo): faixa unica, sem abas Resumo/Podcast, com os mesmos controles do player dos capitulos (play/pause, barra clicavel, tempo e velocidade 1x/1.25x/1.5x/2x). Um audio por vez, pausa ao trocar de pagina, sem autoplay; sem arquivo, mostra "Audio em breve" — a tela nao quebra. Arquivos `capa_boas_vindas.m4a` e `encerramento.m4a` em `public/audios/`, mapeados em `EXTRA_AUDIO`
 - Sumario fixo (desktop) / drawer (mobile) com capitulos lidos e progresso; atalho Inicio / Capa no topo da barra lateral (casinha + texto discreto, oculto abaixo de 480px)
 - **Sumario recolhivel** (modo compacto com bolinhas + tooltips; preferencia salva)
 - Barra de progresso de leitura + tempo estimado por capitulo
@@ -82,7 +86,8 @@ src/
   velocidade 1x/1.25x/1.5x/2x. Pausa sozinho ao trocar de capitulo; secao sem podcast
   mostra a pilula Podcast desabilitada; sem arquivo, mostra o aviso
   "Audio resumo em breve" / "Podcast em breve".
-  Arquivos em `public/audios/` (ver o README da pasta)
+  Arquivos em `public/audios/` (ver o README da pasta). Para a capa e o "Aprenda Mais"
+  vale o mesmo desenho, em faixa unica (`SimpleAudioPlayer`) — ver o item acima.
 - **Secao "Aprenda Mais: Da Leitura a Pratica"** (`#/aprenda-mais`, entre o Capitulo 11 e o
   Glossario): 4 perguntas de reflexao com anotacoes salvas no navegador (localStorage),
   botoes de copiar/limpar, e os topicos de revisao, cenario e plano 30-60-90 dias

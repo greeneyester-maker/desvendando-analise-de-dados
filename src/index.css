@@ -116,6 +116,111 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* ============================================================
+   CAPA (Hero) — ilustração hero-bg.jpeg
+   A imagem cobre a lateral direita e se funde com o fundo da capa
+   (sem linha de corte). Um véu graduado protege o texto do lado
+   esquerdo; no modo escuro a foto clara é contida para o cristal
+   não ofuscar a leitura.
+   ============================================================ */
+@layer components {
+  .hero-capa {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--hero-surface);
+  }
+
+  /* camada 1 — a ilustração (decorativa: alt vazio, sem leitor de tela) */
+  .hero-capa-img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    pointer-events: none;
+  }
+
+  /* camada 2 — fusão com o fundo + proteção do texto */
+  .hero-capa::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: linear-gradient(
+      to right,
+      var(--hero-surface) 0%,
+      var(--hero-surface) 38%,
+      color-mix(in oklab, var(--hero-surface) 25%, transparent) 66%,
+      transparent 100%
+    );
+  }
+
+  /* Modo escuro: a foto clara perde brilho e ganha véus que a
+     aproximam da superfície escura da capa. */
+  .dark .hero-capa-img {
+    filter: brightness(0.62) saturate(1.15);
+  }
+
+  .dark .hero-capa::after {
+    background-image:
+      linear-gradient(
+        to right,
+        var(--hero-surface) 0%,
+        var(--hero-surface) 36%,
+        color-mix(in oklab, var(--hero-surface) 45%, transparent) 62%,
+        color-mix(in oklab, var(--hero-surface) 80%, transparent) 100%
+      ),
+      linear-gradient(
+        to top,
+        color-mix(in oklab, var(--hero-surface) 35%, transparent) 0%,
+        color-mix(in oklab, var(--hero-surface) 55%, transparent) 45%,
+        color-mix(in oklab, var(--hero-surface) 90%, transparent) 100%
+      );
+  }
+
+  /* Tablet: ilustração proporcional, ancorada no canto inferior direito */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero-capa-img {
+      top: auto;
+      left: auto;
+      width: 45%;
+      height: 78%;
+      object-position: right bottom;
+    }
+  }
+
+  /* Mobile: tela cheia com véu vertical — opaco onde está o texto
+     (topo), mais aberto no meio para o cristal aparecer. */
+  @media (max-width: 767px) {
+    .hero-capa::after {
+      background-image: linear-gradient(
+        to bottom,
+        var(--hero-surface) 0%,
+        color-mix(in oklab, var(--hero-surface) 92%, transparent) 10%,
+        color-mix(in oklab, var(--hero-surface) 55%, transparent) 48%,
+        color-mix(in oklab, var(--hero-surface) 55%, transparent) 62%,
+        color-mix(in oklab, var(--hero-surface) 92%, transparent) 90%,
+        var(--hero-surface) 100%
+      );
+    }
+
+    .dark .hero-capa::after {
+      background-image: linear-gradient(
+        to bottom,
+        var(--hero-surface) 0%,
+        color-mix(in oklab, var(--hero-surface) 95%, transparent) 10%,
+        color-mix(in oklab, var(--hero-surface) 60%, transparent) 48%,
+        color-mix(in oklab, var(--hero-surface) 60%, transparent) 62%,
+        color-mix(in oklab, var(--hero-surface) 95%, transparent) 90%,
+        var(--hero-surface) 100%
+      );
+    }
+  }
+}
+
 /* ---------- conforto de leitura ---------- */
 html {
   scroll-behavior: smooth;

@@ -12,7 +12,8 @@ import { SupportCard } from "./SupportCard";
 import { FigureCard } from "./FigureCard";
 import { BookFigure } from "./BookFigure";
 import { QuestionBlock } from "./QuestionBlock";
-import { CHAPTER_AUDIO, ChapterAudioPlayer } from "./ChapterAudioPlayer";
+import { CHAPTER_AUDIO, ChapterAudioPlayer, EXTRA_AUDIO } from "./ChapterAudioPlayer";
+import { SimpleAudioPlayer } from "./SimpleAudioPlayer";
 import { FIGURE_SOURCES } from "@/data/figures";
 import { PixModal } from "./PixModal";
 import { ShareButton } from "./ShareButton";
@@ -85,8 +86,17 @@ export function ChapterView({
       <div className="mt-3 flex justify-end">
         <ShareButton chapterId={chapter.id} chapterLabel={chapter.label} chapterTitle={chapter.title} />
       </div>
-      {CHAPTER_AUDIO[chapter.id] && (
-        <ChapterAudioPlayer key={chapter.id} chapterId={chapter.id} />
+      {chapter.kind === "aprenda-mais" ? (
+        <SimpleAudioPlayer
+          key="aprenda-mais-audio"
+          src={EXTRA_AUDIO.encerramento}
+          titulo="Encerramento — mensagem final do autor"
+          legenda="Ouça o fechamento do livro antes de partir para a prática"
+        />
+      ) : (
+        CHAPTER_AUDIO[chapter.id] && (
+          <ChapterAudioPlayer key={chapter.id} chapterId={chapter.id} />
+        )
       )}
       <div
         className="mt-8 space-y-6"
