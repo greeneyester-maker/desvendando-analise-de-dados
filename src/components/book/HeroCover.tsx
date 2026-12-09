@@ -48,10 +48,12 @@ export function HeroCover({
   return (
     <div className="pb-16">
       {/* capa */}
-      <section className="hero-capa relative overflow-hidden border-b border-border bg-hero">
+      {/* contêiner igual ao do livro 2 (max-w-3xl / 52rem no lg): título,
+          subtítulo, autor e botões ficam alinhados da mesma forma nas duas capas */}
+      <section className="hero-capa overflow-hidden border-b border-border">
         {/* ilustração de fundo: decorativa, o véu do CSS garante o contraste do texto */}
         <img src={HERO_BG} alt="" aria-hidden="true" className="hero-capa-img" decoding="async" />
-        <div className="relative z-10 mx-auto max-w-5xl px-5 py-16 sm:py-24">
+        <div className="relative z-10 mx-auto w-full max-w-3xl px-5 py-12 sm:py-16 lg:max-w-[52rem] lg:py-20">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="accent">Livro · Business Intelligence · Dados · Estratégia</Badge>
             <Badge variant="outline">São Paulo, 2026</Badge>
