@@ -38,7 +38,10 @@ export function Header({
       {/* topbar: uma linha só, inclusive no mobile — ícones em h-7 no
           celular, gaps de 4px; a pílula "Apoie o Autor" cabe ao lado da
           busca, da fonte e do tema sem quebrar nem sobrepor */}
-      <div className="mx-auto flex h-14 max-w-[100rem] items-center gap-1 px-3 sm:gap-2 sm:px-4 lg:px-6">
+      {/* topbar: uma linha só, inclusive no mobile — vãos de 6px no celular
+          (antes 4px) e todos os controles com a mesma altura (28px),
+          para a distribuição ficar regular como a do livro 2 */}
+      <div className="mx-auto flex h-14 max-w-[100rem] items-center gap-1.5 px-3 sm:gap-2 sm:px-4 lg:px-6">
         <Button
           variant="ghost"
           size="iconSm"
@@ -67,7 +70,7 @@ export function Header({
 
         {/* Apoiar o autor · Buscar — grupo alinhado, compacto no mobile */}
         {/* (o atalho "Início / Capa" migrou para o topo da barra lateral) */}
-        <div className="flex items-center gap-1 sm:gap-1.5">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <SupportButton glow onSupport={onOpenPix} />
           <button
             type="button"
@@ -91,7 +94,7 @@ export function Header({
         </div>
 
         <div
-          className="flex shrink-0 items-center gap-0.5 rounded-md border border-border p-0.5"
+          className="flex h-7 shrink-0 items-center gap-0.5 rounded-md border border-border p-0.5 sm:h-8"
           role="group"
           aria-label="Tamanho da fonte"
         >
@@ -104,7 +107,7 @@ export function Header({
               type="button"
               onClick={() => onFontSize(s)}
               className={cn(
-                "inline-flex h-6 min-w-5 items-center justify-center rounded px-1.5 text-[11px] font-bold uppercase transition-colors",
+                "inline-flex h-6 min-w-4 items-center justify-center rounded px-1 text-[11px] font-bold uppercase transition-colors",
                 fontSize === s
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
@@ -170,9 +173,11 @@ export function Header({
           aria-label="LinkedIn de José Cabral"
           className={cn(
             buttonVariants({ variant: "outline", size: "sm" }),
-            // no celular é só o "in": a barra não caberia com mais um rótulo;
-            // a partir do lg vira a pílula com rótulo, ao lado de "Sobre o autor"
-            "h-7 w-7 shrink-0 justify-center gap-0 px-0 sm:h-8 sm:w-8 lg:h-8 lg:w-auto lg:gap-1.5 lg:px-3",
+            // celular: só o "in" e SEM borda (igual ao livro 2) — a borda
+            // volta no lg, quando vira a pílula com rótulo ao lado de
+            // "Sobre o autor"
+            "h-7 w-7 shrink-0 justify-center gap-0 border-0 px-0 text-muted-foreground hover:bg-transparent hover:text-primary sm:h-8 sm:w-8",
+            "lg:h-8 lg:w-auto lg:gap-1.5 lg:border lg:border-border lg:bg-transparent lg:px-3 lg:text-foreground lg:hover:bg-accent lg:hover:text-accent-foreground",
           )}
         >
           <LinkedInIcon className="h-3.5 w-3.5" />

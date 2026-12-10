@@ -107,11 +107,14 @@ src/
   `LINKEDIN_URL` = https://www.linkedin.com/in/jos%C3%A9-cabral-81721a8a) e valem para o
   rótulo do cabeçalho e do rodapé, o "Conheça o autor" da capa e a página do autor.
   O ícone do LinkedIn é SVG próprio (`LinkedInIcon.tsx`), não o do lucide — os ícones de
-  marca do lucide estão depreciados. No cabeçalho o LinkedIn é **só o "in" no celular**
-  (28px, `h-7 w-7 … lg:h-8 lg:w-auto lg:px-3`, com o rótulo escondido por
-  `hidden lg:inline`) e vira a pílula com rótulo a partir do `lg`, ao lado de
-  "Sobre o autor" — a barra continua em uma única linha de 320px a 1280px. No rodapé
-  os dois links (com ícone e rótulo) aparecem em qualquer largura
+  marca do lucide estão depreciados. No cabeçalho o LinkedIn é **só o "in" e sem borda
+  no celular/tablet** (`variant: ghost` mesclado com `border-0 text-muted-foreground
+  hover:text-primary`, igual ao do livro 2) e vira a pílula com rótulo e borda a partir
+  do `lg`, ao lado de "Sobre o autor". Distribuição da barra no celular: vãos de 6px
+  (`gap-1.5`, antes 4px) e **todos os controles com a mesma altura** — 28px (P/M/G em
+  caixa `h-7`, pílula em 29px via `padding: 5px .875rem`) e 32px a partir do `sm`
+  (`padding: 6px`). Medido de 320px a 1280px: overflow 0 em todas as larguras.
+  No rodapé os dois links (com ícone e rótulo) aparecem em qualquer largura
 - **Ficha de Direitos Autorais e Aviso Legal** ao final do Prefacio (texto integral do autor)
   e nota legal compacta no rodape do site
 - **Progresso do leitor**: marcar/desmarcar capitulo como lido, resetar progresso (com confirmacao)

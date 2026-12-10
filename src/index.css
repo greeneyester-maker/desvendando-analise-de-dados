@@ -286,11 +286,20 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.375rem 0.875rem; /* py-1.5 px-3.5 */
+    /* altura da pílula alinhada à dos botões da barra: 29px no celular
+       (botões de 28px) e 31px a partir do sm (botões de 32px) — sem isso
+       ela ficava 3px mais alta que os ícones e a barra parecia torta */
+    padding: 5px 0.875rem;
     border-radius: 9999px;
     background: var(--ink);
     color: var(--ink-foreground);
-    line-height: 1.25;
+    line-height: 1;
+  }
+
+  @media (min-width: 640px) {
+    .apoio-pill-interno {
+      padding: 6px 0.875rem;
+    }
   }
 
   .apoio-pill-interno svg {
