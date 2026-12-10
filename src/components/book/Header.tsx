@@ -35,11 +35,14 @@ export function Header({
   const focus = useFocusMode();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-[var(--header-surface)] backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[100rem] items-center gap-2 px-4 lg:px-6">
+      {/* topbar: uma linha só, inclusive no mobile — ícones em h-7 no
+          celular, gaps de 4px; a pílula "Apoie o Autor" cabe ao lado da
+          busca, da fonte e do tema sem quebrar nem sobrepor */}
+      <div className="mx-auto flex h-14 max-w-[100rem] items-center gap-1 px-3 sm:gap-2 sm:px-4 lg:px-6">
         <Button
           variant="ghost"
           size="iconSm"
-          className="lg:hidden"
+          className="h-7 w-7 sm:h-8 sm:w-8 lg:hidden"
           onClick={onOpenMenu}
           aria-label="Abrir sumário"
         >
@@ -64,8 +67,8 @@ export function Header({
 
         {/* Apoiar o autor · Buscar — grupo alinhado, compacto no mobile */}
         {/* (o atalho "Início / Capa" migrou para o topo da barra lateral) */}
-        <div className="flex items-center gap-1.5">
-          <SupportButton compact onSupport={onOpenPix} />
+        <div className="flex items-center gap-1 sm:gap-1.5">
+          <SupportButton glow onSupport={onOpenPix} />
           <button
             type="button"
             onClick={onOpenSearch}
@@ -79,7 +82,7 @@ export function Header({
           <Button
             variant="ghost"
             size="iconSm"
-            className="md:hidden"
+            className="h-7 w-7 sm:h-8 sm:w-8 md:hidden"
             onClick={onOpenSearch}
             aria-label="Buscar no livro"
           >
@@ -101,7 +104,7 @@ export function Header({
               type="button"
               onClick={() => onFontSize(s)}
               className={cn(
-                "inline-flex h-6 min-w-6 items-center justify-center rounded px-1.5 text-[11px] font-bold uppercase transition-colors",
+                "inline-flex h-6 min-w-5 items-center justify-center rounded px-1.5 text-[11px] font-bold uppercase transition-colors",
                 fontSize === s
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
@@ -114,9 +117,15 @@ export function Header({
           ))}
         </div>
 
+        {/* Modo Foco: some da topbar no celular (lá ele mora no sumário,
+              para a barra caber inteira em uma linha) */}
         <Button
           variant="ghost"
           size="iconSm"
+          className={cn(
+            "hidden h-7 w-7 sm:inline-flex sm:h-8 sm:w-8",
+            focus && "text-primary hover:bg-primary/10 hover:text-primary",
+          )}
           onClick={toggleFocusMode}
           aria-pressed={focus}
           aria-label={
@@ -129,7 +138,6 @@ export function Header({
               ? "Modo Foco ativo — clique para mostrar as ilustrações"
               : "Modo Foco (ocultar imagens)"
           }
-          className={focus ? "text-primary hover:bg-primary/10 hover:text-primary" : undefined}
         >
           {focus ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </Button>
@@ -137,6 +145,7 @@ export function Header({
         <Button
           variant="ghost"
           size="iconSm"
+          className="h-7 w-7 sm:h-8 sm:w-8"
           onClick={onToggleTheme}
           aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}
           title={theme === "dark" ? "Modo claro" : "Modo escuro"}

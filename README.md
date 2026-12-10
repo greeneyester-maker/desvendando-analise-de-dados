@@ -99,6 +99,7 @@ src/
 - **Modo Foco (ocultar imagens)**: botao no header, persistido em localStorage,
   com card compacto "Ver ilustracao" para revelar figura por figura
 - **Apoiar o autor (Pix)**: botoes em verde 0B5D3B (hover 08472D) no card de fim de capitulo e na barra lateral; modal com QR Code gerado do codigo Copia e Cola
+- **Botao "Apoie o Autor" da barra superior**: pilula alongada (`rounded-full`, `px-3.5 py-1.5`, icone + rotulo sempre visivel, inclusive no mobile) com borda fina de 1.5px em degradê conical girando em 4s (`@keyframes apoio-brilho`); cores em `--apoio-brilho-a/b` — ambar `#d97706 → #f59e0b` no claro, esmeralda `#34d399 → #fbbf24` no escuro — sobre interior escuro (`--ink`) e texto de alto contraste. Existe só no cabecalho; com `prefers-reduced-motion: reduce` o degradê fica parado (e completo). A topbar mantém menu, livro, apoio, busca, P/M/G e tema em uma unica linha de 320px a 1280px (icones em `h-7` no celular, gaps de 4px; abaixo de 360px o rotulo da pilula se recolhe para icone). O Modo Foco sai da topbar no celular e passa para a barra do sumario (`MobileDrawer`)
 - **Sobre o Autor**: bio do autor e botao "Ver o perfil profissional do autor",
   que abre o portfolio em nova aba; os demais links do autor (rotulo no cabecalho e no rodape, "Conheca o autor" na capa) apontam todos para https://jose-cabral-perfil-profissional.lovable.app/
 - **Ficha de Direitos Autorais e Aviso Legal** ao final do Prefacio (texto integral do autor)
