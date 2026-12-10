@@ -166,12 +166,17 @@ export function Header({
           href={LINKEDIN_URL}
           target="_blank"
           rel="noreferrer"
-          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "hidden gap-1.5 lg:inline-flex")}
           title="LinkedIn de José Cabral"
           aria-label="LinkedIn de José Cabral"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            // no celular é só o "in": a barra não caberia com mais um rótulo;
+            // a partir do lg vira a pílula com rótulo, ao lado de "Sobre o autor"
+            "h-7 w-7 shrink-0 justify-center gap-0 px-0 sm:h-8 sm:w-8 lg:h-8 lg:w-auto lg:gap-1.5 lg:px-3",
+          )}
         >
           <LinkedInIcon className="h-3.5 w-3.5" />
-          LinkedIn
+          <span className="hidden lg:inline">LinkedIn</span>
         </a>
       </div>
       <Progress value={progress} className="absolute bottom-0 left-0 h-0.5 rounded-none" />
