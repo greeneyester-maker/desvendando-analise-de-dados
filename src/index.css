@@ -32,8 +32,8 @@
   --header-surface: oklch(100% 0 0 / 0.88);
 
   /* borda degradê do botão "Apoie o Autor" (barra superior) */
-  --apoio-brilho-a: #d97706; /* claro: âmbar */
-  --apoio-brilho-b: #f59e0b;
+  --apoio-brilho-a: #f59e0b; /* claro: âmbar → esmeralda (contraste forte) */
+  --apoio-brilho-b: #10b981;
 
   --ink: oklch(19% 0.003 260);
   --ink-foreground: oklch(98% 0.002 260);
@@ -250,24 +250,28 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* camada do degradê: quadrada e maior que a pílula, girando em
-     torno do centro — por isso a luz varre o contorno inteiro */
-  .apoio-pill::before {
-    content: "";
+  /* camada do degradê: elemento real, quadrado e maior que a pílula,
+     girando em torno do centro — por isso a luz varre o contorno
+     inteiro. O quadrado é feito com padding-bottom (e não
+     aspect-ratio) para valer em qualquer navegador. */
+  .apoio-pill-brilho {
     position: absolute;
     top: 50%;
     left: 50%;
     width: 220%;
-    aspect-ratio: 1 / 1;
+    height: 0;
+    padding-bottom: 220%;
     background: conic-gradient(
       from 0deg,
       transparent 0deg,
-      var(--apoio-brilho-a) 24deg,
-      var(--apoio-brilho-b) 54deg,
-      transparent 84deg,
+      var(--apoio-brilho-a) 18deg,
+      var(--apoio-brilho-b) 40deg,
+      transparent 76deg,
       transparent 360deg
     );
+    transform: translate(-50%, -50%) rotate(0deg);
     animation: apoio-brilho 4s linear infinite;
+    pointer-events: none;
   }
 
   /* interior sólido: esconde o miolo do degradê, sobra a borda */
@@ -304,7 +308,7 @@
   /* quem prefere menos movimento ganha o degradê parado — e parado
      ele fica completo (varre a pílula inteira), não meio apagado */
   @media (prefers-reduced-motion: reduce) {
-    .apoio-pill::before {
+    .apoio-pill-brilho {
       animation: none;
       background: conic-gradient(
         from 140deg,

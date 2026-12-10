@@ -31,6 +31,9 @@ export function SupportButton({ onSupport, glow = false, className }: SupportBut
         aria-label="Apoie o Autor"
         className={cn("apoio-pill shrink-0", className)}
       >
+        {/* camada do degradê: elemento real (não ::before) para a animação
+            rodar igual em qualquer navegador e poder ser verificada */}
+        <span className="apoio-pill-brilho" aria-hidden="true" />
         <span className="apoio-pill-interno">
           <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="whitespace-nowrap text-xs font-semibold max-[359px]:hidden">
