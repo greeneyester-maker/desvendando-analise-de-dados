@@ -120,15 +120,11 @@ export function Header({
           ))}
         </div>
 
-        {/* Modo Foco: some da topbar no celular (lá ele mora no sumário,
-              para a barra caber inteira em uma linha) */}
+        {/* Modo Foco: presente na topbar em todos os tamanhos, como no livro 2 */}
         <Button
           variant="ghost"
           size="iconSm"
-          className={cn(
-            "hidden sm:inline-flex",
-            focus && "text-primary hover:bg-primary/10 hover:text-primary",
-          )}
+          className={focus ? "text-primary hover:bg-primary/10 hover:text-primary" : undefined}
           onClick={toggleFocusMode}
           aria-pressed={focus}
           aria-label={
