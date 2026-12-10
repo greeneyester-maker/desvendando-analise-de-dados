@@ -4,10 +4,10 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { Progress } from "@/components/ui/progress";
 import { SupportButton } from "@/components/book/SupportButton";
+import { LinkedInIcon } from "@/components/book/LinkedInIcon";
 import { cn } from "@/lib/utils";
 import { toggleFocusMode, useFocusMode } from "@/lib/focusMode";
-
-const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/";
+import { LINKEDIN_URL, PORTFOLIO_URL } from "@/lib/links";
 
 export type FontSize = "p" | "m" | "g";
 
@@ -157,10 +157,21 @@ export function Header({
           href={PORTFOLIO_URL}
           target="_blank"
           rel="noreferrer"
-          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "hidden lg:inline-flex")}
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "hidden gap-1.5 lg:inline-flex")}
         >
           Sobre o autor
           <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "hidden gap-1.5 lg:inline-flex")}
+          title="LinkedIn de José Cabral"
+          aria-label="LinkedIn de José Cabral"
+        >
+          <LinkedInIcon className="h-3.5 w-3.5" />
+          LinkedIn
         </a>
       </div>
       <Progress value={progress} className="absolute bottom-0 left-0 h-0.5 rounded-none" />

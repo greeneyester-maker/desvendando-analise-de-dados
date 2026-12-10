@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
-
-const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/";
+import { LinkedInIcon } from "@/components/book/LinkedInIcon";
+import { LINKEDIN_URL, PORTFOLIO_URL } from "@/lib/links";
 
 export function Footer() {
   return (
@@ -17,15 +17,30 @@ export function Footer() {
             pertencem a seus respectivos proprietários.
           </p>
         </div>
-        <a
-          href={PORTFOLIO_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
-        >
-          Sobre o autor
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
+        {/* portfólio e LinkedIn — é a única aparição dos dois em todas as
+            larguras: no cabeçalho eles só aparecem a partir do lg */}
+        <div className="flex items-center gap-3">
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
+            title="LinkedIn de José Cabral"
+            aria-label="LinkedIn de José Cabral"
+          >
+            <LinkedInIcon className="h-3.5 w-3.5" />
+            LinkedIn
+          </a>
+          <a
+            href={PORTFOLIO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
+          >
+            Sobre o autor
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </div>
     </footer>
   );

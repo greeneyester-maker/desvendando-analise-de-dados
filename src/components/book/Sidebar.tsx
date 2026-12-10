@@ -17,8 +17,6 @@ import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
-const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/";
-
 interface SidebarProps {
   chapters: Chapter[];
   currentId: string | null;

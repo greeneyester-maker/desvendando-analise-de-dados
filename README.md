@@ -101,8 +101,14 @@ src/
   com card compacto "Ver ilustracao" para revelar figura por figura
 - **Apoiar o autor (Pix)**: botoes em verde 0B5D3B (hover 08472D) no card de fim de capitulo e na barra lateral; modal com QR Code gerado do codigo Copia e Cola
 - **Botao "Apoie o Autor" da barra superior**: pilula alongada (`rounded-full`, `px-3.5 py-1.5`, icone + rotulo sempre visivel, inclusive no mobile) com borda fina de 1.5px em degradê conical girando em 4s (`@keyframes apoio-brilho`); cores em `--apoio-brilho-a/b` — ambar `#f59e0b → esmeralda #10b981` no claro (contraste forte) e esmeralda `#34d399 → dourado #fbbf24` no escuro — sobre interior escuro (`--ink`) e texto de alto contraste. O degradê fica num elemento proprio (`.apoio-pill-brilho`, nao em `::before`), Quadrado por `padding-bottom` e maior que a pilula: girar em torno do centro faz a luz varrer o contorno inteiro. Existe so no cabecalho; com `prefers-reduced-motion: reduce` o degradê fica parado (e completo, varrendo a pilula). A topbar mantem menu, livro, apoio, busca, P/M/G e tema em uma unica linha de 320px a 1280px (icones em `h-7` no celular, gaps de 4px; abaixo de 360px o rotulo da pilula se recolhe para icone). O Modo Foco sai da topbar no celular e passa para a barra do sumario (`MobileDrawer`)
-- **Sobre o Autor**: bio do autor e botao "Ver o perfil profissional do autor",
-  que abre o portfolio em nova aba; os demais links do autor (rotulo no cabecalho e no rodape, "Conheca o autor" na capa) apontam todos para https://jose-cabral-perfil-profissional.lovable.app/
+- **Sobre o Autor**: bio do autor, botao "Ver o perfil profissional do autor" e botao
+  "LinkedIn". Os endereços ficam centralizados em `src/lib/links.ts`
+  (`PORTFOLIO_URL` = https://greeneyester-maker.github.io/jose-cabral e
+  `LINKEDIN_URL` = https://www.linkedin.com/in/jos%C3%A9-cabral-81721a8a) e valem para o
+  rótulo do cabeçalho e do rodapé, o "Conheça o autor" da capa e a página do autor.
+  O ícone do LinkedIn é SVG próprio (`LinkedInIcon.tsx`), não o do lucide — os ícones de
+  marca do lucide estão depreciados. No rodapé os dois links aparecem em qualquer
+  largura; no cabeçalho, a partir do `lg`
 - **Ficha de Direitos Autorais e Aviso Legal** ao final do Prefacio (texto integral do autor)
   e nota legal compacta no rodape do site
 - **Progresso do leitor**: marcar/desmarcar capitulo como lido, resetar progresso (com confirmacao)

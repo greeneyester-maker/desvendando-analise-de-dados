@@ -3,8 +3,7 @@ import { useState } from "react";
 import type { BookBlock, Chapter, GlossaryEntry } from "@/data/types";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
-
-const PORTFOLIO_URL = "https://jose-cabral-perfil-profissional.lovable.app/";
+import { LinkedInIcon } from "@/components/book/LinkedInIcon";
 import { RichText } from "./RichText";
 import { BoxCard } from "./BoxCard";
 import { GlossaryPage } from "./GlossaryPage";
@@ -19,6 +18,7 @@ import { PixModal } from "./PixModal";
 import { ShareButton } from "./ShareButton";
 import { cn } from "@/lib/utils";
 import { isChapterLocked } from "@/lib/pix";
+import { LINKEDIN_URL, PORTFOLIO_URL } from "@/lib/links";
 
 interface ChapterViewProps {
   chapter: Chapter;
@@ -449,7 +449,7 @@ function AuthorPage({
           />
         ))}
       </div>
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap items-center gap-2">
         <a
           href={PORTFOLIO_URL}
           target="_blank"
@@ -458,6 +458,17 @@ function AuthorPage({
         >
           <ExternalLink className="h-3.5 w-3.5" />
           Ver o perfil profissional do autor
+        </a>
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2")}
+          title="LinkedIn de José Cabral"
+          aria-label="LinkedIn de José Cabral"
+        >
+          <LinkedInIcon className="h-3.5 w-3.5" />
+          LinkedIn
         </a>
       </div>
     </article>

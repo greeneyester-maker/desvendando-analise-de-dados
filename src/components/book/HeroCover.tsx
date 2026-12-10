@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { BOOK } from "@/data/bookData";
 import { EXTRA_AUDIO } from "./ChapterAudioPlayer";
 import { SimpleAudioPlayer } from "./SimpleAudioPlayer";
+import { PORTFOLIO_URL } from "@/lib/links";
 
 /** Ilustração de fundo da capa (public/hero-bg.jpeg), ancorada à direita. */
 const HERO_BG = `${import.meta.env.BASE_URL}hero-bg.jpeg`;
@@ -105,7 +106,7 @@ export function HeroCover({
               Glossário interativo
             </Button>
             <a
-              href="https://jose-cabral-perfil-profissional.lovable.app/"
+              href={PORTFOLIO_URL}
               target="_blank"
               rel="noreferrer"
               className="text-sm font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
