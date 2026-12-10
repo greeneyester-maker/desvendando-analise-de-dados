@@ -35,17 +35,17 @@ export function Header({
   const focus = useFocusMode();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-[var(--header-surface)] backdrop-blur-md">
-      {/* topbar: uma linha só, inclusive no mobile — ícones em h-7 no
-          celular, gaps de 4px; a pílula "Apoie o Autor" cabe ao lado da
-          busca, da fonte e do tema sem quebrar nem sobrepor */}
+      {/* topbar: uma linha só, inclusive no mobile — ícones em h-8 (32px) em
+          todos os tamanhos, igual ao livro 2; a pílula "Apoie o Autor" cabe
+          ao lado da busca, da fonte e do tema sem quebrar nem sobrepor */}
       {/* topbar: uma linha só, inclusive no mobile — vãos de 6px no celular
           (antes 4px) e todos os controles com a mesma altura (28px),
           para a distribuição ficar regular como a do livro 2 */}
-      <div className="mx-auto flex h-14 max-w-[100rem] items-center gap-1.5 px-3 sm:gap-2 sm:px-4 lg:px-6">
+      <div className="mx-auto flex h-14 max-w-[100rem] items-center gap-2 px-4 lg:px-6">
         <Button
           variant="ghost"
           size="iconSm"
-          className="h-7 w-7 sm:h-8 sm:w-8 lg:hidden"
+          className="lg:hidden"
           onClick={onOpenMenu}
           aria-label="Abrir sumário"
         >
@@ -85,7 +85,7 @@ export function Header({
           <Button
             variant="ghost"
             size="iconSm"
-            className="h-7 w-7 sm:h-8 sm:w-8 md:hidden"
+            className="md:hidden"
             onClick={onOpenSearch}
             aria-label="Buscar no livro"
           >
@@ -94,7 +94,7 @@ export function Header({
         </div>
 
         <div
-          className="flex h-7 shrink-0 items-center gap-0.5 rounded-md border border-border p-0.5 sm:h-8"
+          className="flex h-8 shrink-0 items-center gap-0.5 rounded-md border border-border p-0.5"
           role="group"
           aria-label="Tamanho da fonte"
         >
@@ -126,7 +126,7 @@ export function Header({
           variant="ghost"
           size="iconSm"
           className={cn(
-            "hidden h-7 w-7 sm:inline-flex sm:h-8 sm:w-8",
+            "hidden sm:inline-flex",
             focus && "text-primary hover:bg-primary/10 hover:text-primary",
           )}
           onClick={toggleFocusMode}
@@ -148,7 +148,6 @@ export function Header({
         <Button
           variant="ghost"
           size="iconSm"
-          className="h-7 w-7 sm:h-8 sm:w-8"
           onClick={onToggleTheme}
           aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}
           title={theme === "dark" ? "Modo claro" : "Modo escuro"}
@@ -176,7 +175,7 @@ export function Header({
             // celular: só o "in" e SEM borda (igual ao livro 2) — a borda
             // volta no lg, quando vira a pílula com rótulo ao lado de
             // "Sobre o autor"
-            "h-7 w-7 shrink-0 justify-center gap-0 border-0 px-0 text-muted-foreground hover:bg-transparent hover:text-primary sm:h-8 sm:w-8",
+            "h-8 w-8 shrink-0 justify-center gap-0 border-0 px-0 text-muted-foreground hover:bg-transparent hover:text-primary",
             "lg:h-8 lg:w-auto lg:gap-1.5 lg:border lg:border-border lg:bg-transparent lg:px-3 lg:text-foreground lg:hover:bg-accent lg:hover:text-accent-foreground",
           )}
         >
