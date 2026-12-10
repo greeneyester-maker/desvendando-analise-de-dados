@@ -76,6 +76,7 @@ src/
 - Modo **Dark / Light** (persistido, respeita preferencia do sistema)
 - **Glossario inteligente**: termos com `*` sao interativos (hover no desktop, toque no mobile)
 - **Checklists** dos quadros "Desafio do Analista" com progresso salvo no navegador
+- **Cor dos quadros**: todas as caixas (Caso ilustrativo, Da minha trajetória, IA em ação, Desafio do analista, Referências, Lições, Passo a passo, Portfólio, Plano 90 dias) usam o **verde do site** — os tokens `--cat-*` em `src/index.css` apontam todos para `var(--primary)`. Cada tipo continua com seu ícone e título; o que mudou foi só a cor (antes havia amarelo, vermelho, azul e cinza). Para voltar a diferenciar por cor, os valores antigos estão comentados ao lado dos tokens
 - **Busca global** (`Ctrl+K`) em todos os capitulos e no glossario, com salto ao trecho
 - Navegacao "Capitulo Anterior / Proximo Capitulo"
 - **Player de audio** no Prefacio e em cada capitulo (abaixo do titulo, antes do texto),

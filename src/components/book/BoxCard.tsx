@@ -67,8 +67,10 @@ const CATEGORY: Record<
   referencias: {
     icon: Library,
     label: "Referências",
+    // verde como as demais (o visual "quieto" das referências vinha do
+    // cinza; agora ele sai só do texto esmaecido, não da cor da caixa)
     accent: "border-l-referencias",
-    chip: "bg-muted text-muted-foreground",
+    chip: "bg-referencias/10 text-referencias",
     ring: "text-referencias",
   },
   plano90: {

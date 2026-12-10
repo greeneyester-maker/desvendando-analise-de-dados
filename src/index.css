@@ -41,13 +41,18 @@
   --ink-accent: oklch(81% 0.093 164);
   --ink-border: oklch(34% 0.004 260);
 
-  /* paleta de categorias — derivada dos chart tokens do portfólio */
-  --cat-caso: oklch(55% 0.11 230);
-  --cat-trajetoria: oklch(62% 0.12 70);
-  --cat-ia: oklch(52% 0.09 185);
-  --cat-desafio: oklch(55% 0.2 25);
-  --cat-plano90: oklch(46% 0.095 164);
-  --cat-referencias: oklch(51% 0.008 260);
+  /* paleta das caixas — todas no verde do site (pedido do autor).
+     Cada tipo de caixa continua com seu ícone e título; só a cor
+     ficou única, para o livro não misturar amarelo/vermelho/azul.
+     ( valor antigo de cada uma, para voltar atrás se quiser:
+       caso azul, trajetoria ambar, ia verde-agua, desafio vermelho,
+       referencias cinza ) */
+  --cat-caso: var(--primary);
+  --cat-trajetoria: var(--primary);
+  --cat-ia: var(--primary);
+  --cat-desafio: var(--primary);
+  --cat-plano90: var(--primary);
+  --cat-referencias: var(--primary);
 }
 
 .dark {
@@ -77,12 +82,12 @@
   --apoio-brilho-a: #34d399;
   --apoio-brilho-b: #fbbf24;
 
-  --cat-caso: oklch(74% 0.12 230);
-  --cat-trajetoria: oklch(79% 0.13 70);
-  --cat-ia: oklch(76% 0.1 185);
-  --cat-desafio: oklch(68% 0.18 25);
-  --cat-plano90: oklch(78% 0.1 164);
-  --cat-referencias: oklch(73% 0.006 260);
+  --cat-caso: var(--primary);
+  --cat-trajetoria: var(--primary);
+  --cat-ia: var(--primary);
+  --cat-desafio: var(--primary);
+  --cat-plano90: var(--primary);
+  --cat-referencias: var(--primary);
 }
 
 @theme inline {
