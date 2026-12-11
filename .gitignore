@@ -33,3 +33,8 @@ desktop.ini
 
 # Material-fonte das ilustracoes (nao versionado; usado localmente)
 imagens/
+
+# Ativos da copia local de duplo-clique: ficao ao lado do HTML na raiz e
+# apontam (junction) para public/ - nao podem entrar no repo (230 MB de audio).
+/hero-bg.jpeg
+/audios/
