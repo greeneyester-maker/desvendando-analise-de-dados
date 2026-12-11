@@ -40,7 +40,7 @@ export function HeroCover({
   const capCount = chapters.filter((c) => c.kind === "capitulo").length;
 
   const stats = [
-    { value: String(capCount), label: "Capítulos", hint: "Prefácio + 11 capítulos + glossário" },
+    { value: String(capCount), label: "Capítulos", hint: "Prefácio + 11 capítulos + bônus + glossário" },
     { value: String(boxCount), label: "Quadros especiais", hint: "Casos, trajetória real, IA em ação" },
     { value: String(BOOK.glossary.length), label: "Termos no glossário", hint: "Tooltips interativos" },
     { value: `~${totalMinutes}`, label: "Minutos de leitura", hint: "No seu ritmo, salvo no navegador" },

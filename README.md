@@ -89,6 +89,15 @@ src/
   "Audio resumo em breve" / "Podcast em breve".
   Arquivos em `public/audios/` (ver o README da pasta). Para a capa e o "Aprenda Mais"
   vale o mesmo desenho, em faixa unica (`SimpleAudioPlayer`) — ver o item acima.
+- **Capitulo Bonus — "A biblioteca do analista"** (entre o Capitulo 11 e a secao Aprenda
+  Mais, `#/capitulo/capitulo-bonus`): 12 livros sobre visualizacao de dados em tres grupos
+  (fundamento, pratica, inspiracao), cada um com o que e, por que entrou na lista e onde
+  conversa com um capitulo do livro; fecha com a ordem de leitura sugerida. Lista-base
+  adaptada do artigo "12 Great Books About Data Visualization" (Tableau/Salesforce, Andy
+  Cotgreave) — o recorte e os comentarios sao do autor, com a fonte citada no proprio
+  capitulo. O conteudo mora em `scripts/bonus_biblioteca.py` (como `aprenda_mais.py`): o
+  capitulo e as mencões no Prefacio sao injetados por `build_book_data.py`, então
+  regenerar o bookData.ts nao apaga o bonus
 - **Secao "Aprenda Mais: Da Leitura a Pratica"** (`#/aprenda-mais`, entre o Capitulo 11 e o
   Glossario): 4 perguntas de reflexao com anotacoes salvas no navegador (localStorage),
   botoes de copiar/limpar, e os topicos de revisao, cenario e plano 30-60-90 dias
