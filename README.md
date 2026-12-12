@@ -1,5 +1,7 @@
 # Site-Livro - Desvendando o Mundo da Analise de Dados
 
+> ⚖️ **Cânon ativo (11/12/2026):** bios, anos de experiência, cargo e cronologia do autor são decididos em `Livros\_CANON\BIO-CANONICA.md`. Leia-o antes de editar qualquer um desses temas.
+
 Edicao digital interativa do livro de **Jose Cabral**, com a obra completa (Prefacio, Capitulos 1 a 11, Glossario e Sobre o Autor) e a identidade visual do portfolio profissional do autor.
 
 ## Rodar localmente
