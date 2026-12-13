@@ -175,7 +175,7 @@ export function Header({
             "lg:h-8 lg:w-auto lg:gap-1.5 lg:border lg:border-border lg:bg-transparent lg:px-3 lg:text-foreground lg:hover:bg-accent lg:hover:text-accent-foreground",
           )}
         >
-          <LinkedInIcon className="h-3.5 w-3.5" />
+          <LinkedInIcon className="h-4 w-4" />
           <span className="hidden lg:inline">LinkedIn</span>
         </a>
       </div>
