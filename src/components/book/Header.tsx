@@ -68,7 +68,7 @@ export function Header({
 
         <div className="flex-1" />
 
-        {/* Apoiar o autor · Buscar — grupo alinhado, compacto no mobile */}
+        {/* Apoie o autor · Buscar — grupo alinhado, compacto no mobile */}
         {/* (o atalho "Início / Capa" migrou para o topo da barra lateral) */}
         <div className="flex items-center gap-1.5 sm:gap-2">
           <SupportButton glow onSupport={onOpenPix} />

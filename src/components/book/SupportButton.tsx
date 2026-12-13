@@ -27,8 +27,8 @@ export function SupportButton({ onSupport, glow = false, className }: SupportBut
       <button
         type="button"
         onClick={onSupport}
-        title="Apoiar o autor (Pix)"
-        aria-label="Apoie o Autor"
+        title="Apoie o autor (Pix)"
+        aria-label="Apoie o autor"
         className={cn("apoio-pill shrink-0", className)}
       >
         {/* camada do degradê: elemento real (não ::before) para a animação
@@ -37,7 +37,7 @@ export function SupportButton({ onSupport, glow = false, className }: SupportBut
         <span className="apoio-pill-interno">
           <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="whitespace-nowrap text-xs font-semibold max-[359px]:hidden">
-            Apoie o Autor
+            Apoie o autor
           </span>
         </span>
       </button>
@@ -45,9 +45,9 @@ export function SupportButton({ onSupport, glow = false, className }: SupportBut
   }
 
   return (
-    <Button onClick={onSupport} className={cn("gap-2", className)} title="Apoiar o autor (Pix)" aria-label="Apoiar o autor">
+    <Button onClick={onSupport} className={cn("gap-2", className)} title="Apoie o autor (Pix)" aria-label="Apoie o autor">
       <HeartHandshake className="h-4 w-4" />
-      Apoiar o autor
+      Apoie o autor
     </Button>
   );
 }
