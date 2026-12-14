@@ -45,9 +45,9 @@ export function SupportButton({ onSupport, glow = false, className }: SupportBut
   }
 
   return (
-    <Button onClick={onSupport} className={cn("gap-2", className)} title="Apoie o autor (Pix)" aria-label="Apoie o autor">
+    <Button onClick={onSupport} className={cn("gap-2", className)} title="Apoie via Pix" aria-label="Apoie via Pix">
       <HeartHandshake className="h-4 w-4" />
-      Apoie o autor
+      Apoie via Pix
     </Button>
   );
 }
