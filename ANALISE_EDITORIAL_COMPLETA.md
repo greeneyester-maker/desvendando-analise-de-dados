@@ -244,7 +244,7 @@ Bio econômica e bem dosada: credencial (Newell 2012–2017, SBD 2017–2025), p
 **Visão de Corretor — consistência cronológica harmonizada**
 - Prefácio: "**oito anos** na Stanley Black & Decker (SBD)" ↔ Bio: SBD **2017–2025** (8 anos). ✅ Consistente.
 - Bio: Newell Brands **2012–2017** = **5 anos**. SBD 2017–2025 = **8 anos**. Total em BI/Analytics: **13 anos** — compatível com "mais de dez anos". ✅
-- **Harmonização aplicada na base do site (retificada em 11/12/2026):** os períodos ficam explícitos (Newell 2012–2017, cinco anos; SBD 2017–2025, oito anos) e a claim de anos permanece **"mais de dez anos"** — forma canônica definida pelo autor (`Livros\_CANON\BIO-CANONICA.md`). O total "treze anos" foi vetado.
+- **Harmonização aplicada na base do site (retificada em 11/12/2026):** os períodos ficam explícitos (Newell 2012–2017, cinco anos; SBD 2017–2025, oito anos) e a claim de anos permanece **"mais de dez anos"** — forma canônica definida pelo autor (`Meus Projetos\03-Canon\BIO-CANONICA.md`). O total "treze anos" foi vetado.
 - Datas de formação conferidas contra o portfólio (UNIP 2010; FIA 2019; Master D em andamento) — ✅ consistentes.
 - Datas de formação conferidas contra o portfólio (UNIP 2010; FIA 2019; Master D em andamento) — ✅ consistentes.
 
