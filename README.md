@@ -1,6 +1,6 @@
 # Site-Livro - Desvendando o Mundo da Analise de Dados
 
-> ⚖️ **Cânon ativo (11/12/2026):** bios, anos de experiência, cargo e cronologia do autor são decididos em `Livros\_CANON\BIO-CANONICA.md`. Leia-o antes de editar qualquer um desses temas.
+> ⚖️ **Cânon ativo (11/12/2026):** bios, anos de experiência, cargo e cronologia do autor são decididos em `Meus Projetos\03-Canon\BIO-CANONICA.md` (mapa do ecossistema: `Meus Projetos\LEIA-ME.md`). Leia-o antes de editar qualquer um desses temas.
 
 Edicao digital interativa do livro de **Jose Cabral**, com a obra completa (Prefacio, Capitulos 1 a 11, Glossario e Sobre o Autor) e a identidade visual do portfolio profissional do autor.
 
@@ -23,7 +23,9 @@ npm run preview  # servir o build localmente
 > `dist/images/figuras/` com as 34 ilustracoes (30 SVGs + 4 PNGs 4K, referenciados via `import.meta.env.BASE_URL`).
 > A copia pronta para duplo-clique esta na raiz do projeto: `ABRIR-O-LIVRO-AQUI.html`
 > (mantenha a pasta `images/` ao lado do HTML — as ilustracoes sao carregadas por caminho relativo).
-> Publicar: arraste a pasta `dist/` para Vercel/Netlify/GitHub Pages.
+> Publicar: repositório `greeneyester-maker/desvendando-analise-de-dados` no GitHub, com
+> GitHub Pages via GitHub Actions (deploy a cada push na `main`). Site:
+> https://greeneyester-maker.github.io/desvendando-analise-de-dados/
 
 ## Stack
 
