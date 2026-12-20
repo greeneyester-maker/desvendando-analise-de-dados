@@ -2,7 +2,6 @@
 import { createPortal } from "react-dom";
 import { BookOpen } from "lucide-react";
 import type { GlossaryEntry } from "@/data/types";
-import { cn } from "@/lib/utils";
 
 interface GlossaryTermProps {
   display: string;

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import type { GlossaryEntry } from "@/data/types";
 import { Input } from "@/components/ui/input";
@@ -21,6 +21,23 @@ interface GlossaryPageProps {
 export function GlossaryPage({ glossary, focusTerm }: GlossaryPageProps) {
   const [query, setQuery] = useState("");
   const [letter, setLetter] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!focusTerm) return;
+    setQuery("");
+    setLetter(null);
+    const match = glossary.find(
+      (g) =>
+        g.term.toLowerCase() === focusTerm.toLowerCase() ||
+        g.alias.toLowerCase() === focusTerm.toLowerCase(),
+    );
+    if (!match) return;
+    const id = `glossario-${match.term}`;
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [focusTerm, glossary]);
 
   const sorted = useMemo(
     () =>

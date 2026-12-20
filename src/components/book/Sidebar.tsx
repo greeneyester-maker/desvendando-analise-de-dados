@@ -26,6 +26,7 @@ interface SidebarProps {
   totalMinutes: number;
   collapsed: boolean;
   onToggleCollapsed: () => void;
+  hideCollapseButton?: boolean;
   onResetProgress: () => void;
   onToggleRead: (chapterId: string) => void;
   onOpenPix: () => void;
@@ -33,8 +34,10 @@ interface SidebarProps {
 
 /** Letra exibida na bolinha de cada seção no modo recolhido. */
 function dotLabel(ch: Chapter): string {
+  if (ch.id === "capitulo-bonus") return "B";
   if (ch.kind === "capitulo") return String(ch.number ?? "?");
   if (ch.kind === "prefacio") return "P";
+  if (ch.kind === "aprenda-mais") return "+";
   if (ch.kind === "glossario") return "G";
   return "A";
 }
@@ -54,6 +57,7 @@ export function Sidebar({
   totalMinutes,
   collapsed,
   onToggleCollapsed,
+  hideCollapseButton = false,
   onResetProgress,
   onToggleRead,
   onOpenPix,
@@ -148,22 +152,24 @@ export function Sidebar({
           <button
             type="button"
             onClick={onHome}
-            className="group -mx-1 inline-flex items-center gap-1.5 rounded px-1 text-[13px] font-medium text-[#475569] transition-colors hover:text-primary dark:text-[#94A3B8] dark:hover:text-primary"
+            className="group -mx-1 inline-flex items-center gap-1.5 rounded px-1 text-[13px] font-medium text-muted-foreground transition-colors hover:text-primary"
             title="Início / Capa"
             aria-label="Início / Capa"
           >
             <Home className="h-4 w-4" />
             <span className="max-[480px]:hidden">Início</span>
           </button>
-          <button
-            type="button"
-            onClick={onToggleCollapsed}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            title="Recolher sumário"
-            aria-label="Recolher sumário"
-          >
-            <PanelLeftClose className="h-4 w-4" />
-          </button>
+          {!hideCollapseButton && (
+            <button
+              type="button"
+              onClick={onToggleCollapsed}
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+              title="Recolher sumário"
+              aria-label="Recolher sumário"
+            >
+              <PanelLeftClose className="h-4 w-4" />
+            </button>
+          )}
         </div>
         <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
           Desvendando o Mundo da Análise de Dados — edição digital interativa.

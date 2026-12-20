@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+﻿import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BOOK } from "@/data/bookData";
 import { useTheme } from "@/hooks/useTheme";
 import { useLocalStorage, useLocalStorageString } from "@/hooks/useLocalStorage";
@@ -25,7 +25,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [pixOpen, setPixOpen] = useState(false);
   const [scrollTarget, setScrollTarget] = useState<string | null>(null);
-  const [navNonce, setNavNonce] = useState(0);
+  const pendingScrollRef = useRef<string | null>(null);
   const progress = useScrollProgress();
 
   const chapters = BOOK.chapters;
@@ -86,57 +86,28 @@ export default function App() {
     resetProgress();
     setLastChapterId("");
     // navega sem marcar o capítulo atual como lido (senão o reset é anulado)
-    setNavNonce((n) => n + 1);
-    navigate(chapterIdOf("prefacio"));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    navigate("/capitulo/prefacio");
   }, [resetProgress, setLastChapterId, navigate]);
 
   useReadTracker(current?.id ?? "", () => {
     if (current) markRead(current.id);
   });
 
-  // rolagem: topo do capítulo ou trecho buscado
-  // (sem navNonce nas deps: o efeito deve rodar somente quando a ROTA mudar,
-  //  senão o scrollTarget é consumido antes do capítulo alvo renderizar)
+  // rolagem ao topo quando a rota muda (exceto quando há busca direcionada a um bloco)
   useEffect(() => {
-    if (scrollTarget) {
-      let cancelled = false;
-      let tries = 0;
-      // o capítulo alvo pode ainda não ter renderizado quando o hash muda;
-      // tenta localizar o elemento por até ~600ms antes de desistir
-      const attempt = () => {
-        if (cancelled) return;
-        const el = document.getElementById(scrollTarget);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-          el.classList.add("rounded", "ring-2", "ring-primary/40");
-          window.setTimeout(
-            () => el.classList.remove("rounded", "ring-2", "ring-primary/40"),
-            1800,
-          );
-          setScrollTarget(null);
-          return;
-        }
-        if (++tries < 10) {
-          window.setTimeout(attempt, 60);
-        } else {
-          setScrollTarget(null);
-        }
-      };
-      const raf = requestAnimationFrame(attempt);
-      return () => {
-        cancelled = true;
-        cancelAnimationFrame(raf);
-      };
-    }
+    if (pendingScrollRef.current) return;
     window.scrollTo({ top: 0 });
   }, [route.chapterId, route.view]);
 
-  /** Rola até um bloco e o destaca; tenta por até ~1,2s (render do capítulo). */
-  const scrollToBlock = useCallback((blockId: string) => {
+  // rolagem até o trecho selecionado na busca global
+  useEffect(() => {
+    if (!scrollTarget) return;
+    let cancelled = false;
     let tries = 0;
+    const target = scrollTarget;
     const attempt = () => {
-      const el = document.getElementById(blockId);
+      if (cancelled) return;
+      const el = document.getElementById(target);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "start" });
         el.classList.add("rounded", "ring-2", "ring-primary/40");
@@ -144,12 +115,24 @@ export default function App() {
           () => el.classList.remove("rounded", "ring-2", "ring-primary/40"),
           1800,
         );
+        pendingScrollRef.current = null;
+        setScrollTarget(null);
         return;
       }
-      if (++tries < 20) window.setTimeout(attempt, 60);
+      if (++tries < 15) {
+        window.setTimeout(attempt, 60);
+      } else {
+        pendingScrollRef.current = null;
+        setScrollTarget(null);
+      }
     };
-    window.setTimeout(attempt, 80);
-  }, []);
+    const raf = requestAnimationFrame(attempt);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+    };
+  }, [scrollTarget, route.chapterId, route.view]);
+
 
   /** Monta a hash de destino de um capítulo ("" = capa). */
   const chapterIdOf = useCallback(
@@ -177,7 +160,6 @@ export default function App() {
   );
 
   const goHome = useCallback(() => {
-    setNavNonce((n) => n + 1);
     navigate("/");
   }, [navigate]);
 
@@ -199,12 +181,12 @@ export default function App() {
     (chapterId: string, blockId: string) => {
       setSearchOpen(false);
       if (chapterId !== "") setLastChapterId(chapterId);
+      pendingScrollRef.current = blockId;
+      setScrollTarget(blockId);
       const destino = chapterIdOf(chapterId);
       navigate(destino);
-      // rola/destaca o trecho após a navegação (retry interno)
-      scrollToBlock(blockId);
     },
-    [navigate, setLastChapterId, chapterIdOf, scrollToBlock],
+    [navigate, setLastChapterId, chapterIdOf],
   );
 
   let content: ReactNode;

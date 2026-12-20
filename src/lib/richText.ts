@@ -16,6 +16,21 @@ function normalizeKey(s: string) {
     .trim();
 }
 
+const ACCENT_FOLD: Record<string, string> = {
+  a: "[aáàâãä]",
+  e: "[eéèêë]",
+  i: "[iíìîï]",
+  o: "[oóòôõö]",
+  u: "[uúùûü]",
+  c: "[cç]",
+};
+
+function toAccentInsensitivePattern(normalized: string) {
+  return normalized
+    .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    .replace(/[aeiouc]/g, (ch) => ACCENT_FOLD[ch] ?? ch);
+}
+
 export function buildGlossaryIndex(glossary: GlossaryEntry[]) {
   const key = glossary.map((g) => g.term).join("|");
   if (key === cachedKey && cachedRegex && cachedMap) {
@@ -27,11 +42,8 @@ export function buildGlossaryIndex(glossary: GlossaryEntry[]) {
     aliases.set(normalizeKey(g.term), g);
   }
   const sorted = [...aliases.keys()].sort((a, b) => b.length - a.length);
-  const pattern = sorted
-    .map((a) => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-    .join("|");
+  const pattern = sorted.map(toAccentInsensitivePattern).join("|");
   // aceita "(LLM)*", "(WMAPE)*", "sell-in)*," - fechamento opcional antes do asterisco
-    // aceita "(LLM)*", "(WMAPE)*", "sell-in)*," - fechamento opcional antes do asterisco
   const regex = new RegExp(`\\b(?:${pattern})s?\\)?\\*`, "gi");
   cachedKey = key;
   cachedRegex = regex;

@@ -56,6 +56,7 @@ export function SimpleAudioPlayer({ src, titulo, legenda, className }: SimpleAud
     if (el.paused) {
       pauseActiveAudio();
       setActiveAudio(el);
+      el.playbackRate = speed;
       el.play()
         .then(() => setPlaying(true))
         .catch(() => fail());
@@ -63,7 +64,7 @@ export function SimpleAudioPlayer({ src, titulo, legenda, className }: SimpleAud
       el.pause();
       setPlaying(false);
     }
-  }, [fail]);
+  }, [fail, speed]);
 
   const cycleSpeed = useCallback(() => {
     const el = audioRef.current;
@@ -147,6 +148,7 @@ export function SimpleAudioPlayer({ src, titulo, legenda, className }: SimpleAud
         preload="metadata"
         onError={fail}
         onLoadedMetadata={(e) => {
+          e.currentTarget.playbackRate = speed;
           setDuration(e.currentTarget.duration || 0);
           setFailed(false);
         }}

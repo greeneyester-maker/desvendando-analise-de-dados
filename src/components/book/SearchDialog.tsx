@@ -18,6 +18,8 @@ const KIND_LABEL: Record<string, string> = {
   heading: "Seção",
   list: "Lista",
   quote: "Citação",
+  figure: "Figura",
+  question: "Reflexão",
   glossary: "Glossário",
 };
 
@@ -128,7 +130,7 @@ export function SearchDialog({ open, onClose, onSelect }: SearchDialogProps) {
           <div className="p-6 text-xs leading-relaxed text-muted-foreground">
             <p className="mb-2 font-semibold text-foreground">Busca global instantânea</p>
             <p>
-              Pesquise em todos os 11 capítulos, no Prefácio e no Glossário. Use{" "}
+              Pesquise em todos os 11 capítulos, no Prefácio, no Capítulo Bônus, em Aprenda Mais e no Glossário. Use{" "}
               <Kbd>↑</Kbd> <Kbd>↓</Kbd> para navegar e <Kbd>Enter</Kbd> para abrir o trecho.
             </p>
           </div>

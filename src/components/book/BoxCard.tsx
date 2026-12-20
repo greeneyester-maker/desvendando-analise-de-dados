@@ -1,6 +1,5 @@
 import {
-  BookMarked,
- Briefcase,
+  Briefcase,
   GraduationCap,
   LayoutDashboard,
   Library,

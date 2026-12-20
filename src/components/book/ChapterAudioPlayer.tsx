@@ -154,6 +154,7 @@ export function ChapterAudioPlayer({ chapterId }: ChapterAudioPlayerProps) {
     if (el.paused) {
       pauseActiveAudio();
       setActiveAudio(el);
+      el.playbackRate = speed;
       el.play()
         .then(() => setPlaying(true))
         .catch(() => fail());
@@ -161,7 +162,7 @@ export function ChapterAudioPlayer({ chapterId }: ChapterAudioPlayerProps) {
       el.pause();
       setPlaying(false);
     }
-  }, [fail]);
+  }, [fail, speed]);
 
   const cycleSpeed = useCallback(() => {
     const el = audioRef.current;
@@ -182,11 +183,11 @@ export function ChapterAudioPlayer({ chapterId }: ChapterAudioPlayerProps) {
     [duration],
   );
 
-  if (!entry || !src || failed) {
+  if (!entry) {
     return (
       <div className="mt-6 flex items-center gap-2.5 rounded-lg border border-dashed border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
         <Headphones className="h-4 w-4 shrink-0" />
-        <span>{isPodcast ? "Podcast em breve" : "Áudio resumo em breve"}</span>
+        <span>Áudio resumo em breve</span>
       </div>
     );
   }
@@ -231,55 +232,65 @@ export function ChapterAudioPlayer({ chapterId }: ChapterAudioPlayerProps) {
         </button>
       </div>
       <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{SUBTITULO[faixa]}</p>
-      <div className="mt-3 flex items-center gap-3">
-        <button
-          type="button"
-          onClick={toggle}
-          aria-label={playing ? `Pausar ${labelFaixa}` : `Ouvir ${labelFaixa}`}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
-        </button>
-        <div className="min-w-0 flex-1">
-          <div
-            role="presentation"
-            onClick={seek}
-            className="group h-1.5 w-full cursor-pointer rounded-full bg-accent"
-            aria-label="Progresso do áudio"
+      {!src || failed ? (
+        <div className="mt-3 flex items-center gap-2 rounded-md border border-dashed border-border bg-muted/30 px-3 py-2.5 text-xs text-muted-foreground">
+          <Headphones className="h-3.5 w-3.5 shrink-0" />
+          <span>{isPodcast ? "Podcast indisponível no momento" : "Áudio resumo indisponível no momento"}</span>
+        </div>
+      ) : (
+        <div className="mt-3 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={playing ? `Pausar ${labelFaixa}` : `Ouvir ${labelFaixa}`}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <div className="relative h-full rounded-full bg-primary" style={{ width: `${pct}%` }}>
-              <span className="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-primary opacity-0 transition-opacity group-hover:opacity-100" />
+            {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
+          </button>
+          <div className="min-w-0 flex-1">
+            <div
+              role="presentation"
+              onClick={seek}
+              className="group h-1.5 w-full cursor-pointer rounded-full bg-accent"
+              aria-label="Progresso do áudio"
+            >
+              <div className="relative h-full rounded-full bg-primary" style={{ width: `${pct}%` }}>
+                <span className="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-primary opacity-0 transition-opacity group-hover:opacity-100" />
+              </div>
+            </div>
+            <div className="mt-1 flex items-center justify-between text-[11px] tabular-nums text-muted-foreground">
+              <span>{fmt(current)}</span>
+              <span>{fmt(duration)}</span>
             </div>
           </div>
-          <div className="mt-1 flex items-center justify-between text-[11px] tabular-nums text-muted-foreground">
-            <span>{fmt(current)}</span>
-            <span>{fmt(duration)}</span>
-          </div>
+          <button
+            type="button"
+            onClick={cycleSpeed}
+            className="inline-flex h-7 min-w-11 items-center justify-center rounded-md border border-border px-2 text-[11px] font-bold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            aria-label={`Velocidade de reprodução: ${speed}x. Clique para alternar`}
+            title="Velocidade de reprodução"
+          >
+            {speed}x
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={cycleSpeed}
-          className="inline-flex h-7 min-w-11 items-center justify-center rounded-md border border-border px-2 text-[11px] font-bold text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-          aria-label={`Velocidade de reprodução: ${speed}x. Clique para alternar`}
-          title="Velocidade de reprodução"
-        >
-          {speed}x
-        </button>
-      </div>
-      <audio
-        ref={audioRef}
-        src={src}
-        preload="metadata"
-        onError={fail}
-        onLoadedMetadata={(e) => {
-          setDuration(e.currentTarget.duration || 0);
-          setFailed(false);
-        }}
-        onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
-      />
+      )}
+      {src && (
+        <audio
+          ref={audioRef}
+          src={src}
+          preload="metadata"
+          onError={fail}
+          onLoadedMetadata={(e) => {
+            e.currentTarget.playbackRate = speed;
+            setDuration(e.currentTarget.duration || 0);
+            setFailed(false);
+          }}
+          onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+        />
+      )}
     </section>
   );
 }

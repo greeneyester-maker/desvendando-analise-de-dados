@@ -37,7 +37,9 @@ export function HeroCover({
     (a, c) => a + c.blocks.filter((b) => b.type === "box").length,
     0,
   );
-  const capCount = chapters.filter((c) => c.kind === "capitulo").length;
+  const capCount = chapters.filter(
+    (c) => c.kind === "capitulo" && c.id !== "capitulo-bonus",
+  ).length;
 
   const stats = [
     { value: String(capCount), label: "Capítulos", hint: "Prefácio + 11 capítulos + bônus + glossário" },

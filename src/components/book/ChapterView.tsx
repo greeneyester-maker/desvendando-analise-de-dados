@@ -50,11 +50,21 @@ export function ChapterView({
   const [pixOpen, setPixOpen] = useState(false);
 
   if (chapter.kind === "glossario") {
-    return <GlossaryPage glossary={glossary} focusTerm={focusTerm} />;
+    return (
+      <>
+        <GlossaryPage glossary={glossary} focusTerm={focusTerm} />
+        <PrevNext prev={prev} next={next} onNavigate={onNavigate} />
+      </>
+    );
   }
 
   if (chapter.kind === "autor") {
-    return <AuthorPage chapter={chapter} glossary={glossary} onOpenGlossary={onOpenGlossary} />;
+    return (
+      <>
+        <AuthorPage chapter={chapter} glossary={glossary} onOpenGlossary={onOpenGlossary} />
+        <PrevNext prev={prev} next={next} onNavigate={onNavigate} />
+      </>
+    );
   }
 
   if (isChapterLocked(chapter.number)) {
@@ -113,7 +123,7 @@ export function ChapterView({
           />
         ))}
       </div>
-      {chapter.notes.length > 0 && <NotesBlock chapter={chapter} />}
+      {chapter.notes.length > 0 && <NotesBlock chapter={chapter} onOpenGlossary={onOpenGlossary} />}
       <ReadToggle
         isRead={isRead}
         label={chapter.label}
@@ -400,7 +410,13 @@ function BlockRenderer({
   }
 }
 
-function NotesBlock({ chapter }: { chapter: Chapter }) {
+function NotesBlock({
+  chapter,
+  onOpenGlossary,
+}: {
+  chapter: Chapter;
+  onOpenGlossary: (term: string) => void;
+}) {
   return (
     <section className="mt-12 rounded-lg border border-dashed border-border bg-muted/30 p-5">
       <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-muted-foreground">
@@ -416,7 +432,14 @@ function NotesBlock({ chapter }: { chapter: Chapter }) {
       </dl>
       <p className="mt-3 text-xs text-muted-foreground">
         Os termos marcados com asterisco no texto também podem ser consultados por tooltip e no{" "}
-        <span className="font-semibold text-primary">Glossário completo</span>.
+        <button
+          type="button"
+          onClick={() => onOpenGlossary("")}
+          className="font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          Glossário completo
+        </button>
+        .
       </p>
     </section>
   );
@@ -495,7 +518,7 @@ function PrevNext({
           <ArrowLeft className="h-4 w-4 shrink-0" />
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-medium text-muted-foreground">
-              {prev.label} - anterior
+              Anterior · {prev.label}
             </span>
             <span className="block line-clamp-2 font-bold leading-snug">
               {prev.title}
@@ -513,7 +536,7 @@ function PrevNext({
         >
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-medium text-muted-foreground">
-              {next.label} - próxima
+              Próximo · {next.label}
             </span>
             <span className="block line-clamp-2 font-bold leading-snug">
               {next.title}

@@ -108,6 +108,7 @@ export function MobileDrawer({
             }}
             totalMinutes={totalMinutes}
             collapsed={false}
+            hideCollapseButton
             onToggleCollapsed={() => {}}
             onResetProgress={onResetProgress}
             onToggleRead={onToggleRead}
