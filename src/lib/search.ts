@@ -23,6 +23,7 @@ interface IndexEntry {
 function blockTexts(bl: BookBlock): string[] {
   switch (bl.type) {
     case "heading":
+    case "recap":
     case "paragraph":
     case "quote":
       return [bl.text];
@@ -64,7 +65,7 @@ export const SEARCH_INDEX: IndexEntry[] = (() => {
         chapterId: ch.id,
         chapterLabel: ch.label,
         blockId: bl.id,
-        kind: bl.type === "box" ? "box" : bl.type === "list" ? "list" : bl.type,
+        kind: bl.type === "box" ? "box" : bl.type === "list" ? "list" : bl.type === "recap" ? "question" : bl.type,
         title: blockTitle(ch, bl),
         text,
       });

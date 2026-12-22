@@ -116,6 +116,7 @@ export function ChapterView({
           <BlockRenderer
             key={bl.id}
             block={bl}
+            chapterId={chapter.id}
             glossary={glossary}
             checked={checked}
             onToggleCheck={onToggleCheck}
@@ -189,19 +190,54 @@ function BookFigureWrapper({
   );
 }
 
-/** Indica se um titulo e uma pergunta-guia (recebe o badge PERGUNTA-CHAVE). */
+/** Indica se um titulo e uma pergunta-guia (recebe caixa de resposta interativa). */
 function isQuestionHeading(text: string): boolean {
   return text.trim().endsWith("?");
 }
 
-const QUESTION_BADGE = (
-  <Badge
-    variant="outline"
-    className="ml-2 align-middle text-[9px] font-bold uppercase tracking-wider text-primary border-primary/40"
-  >
-    PERGUNTA-CHAVE
-  </Badge>
-);
+/**
+ * Caixa branca: espaco para o leitor anotar a resposta logo abaixo da pergunta.
+ * Salva automaticamente no navegador sob o prefixo isolado livro1:.
+ */
+function AnswerBox({ storageKey }: { storageKey: string }) {
+  const chave = "livro1:resposta-" + storageKey;
+  const legacyChave = "resposta-" + storageKey;
+  const [valor, setValor] = useState<string>(() => {
+    try {
+      return localStorage.getItem(chave) ?? localStorage.getItem(legacyChave) ?? "";
+    } catch {
+      return "";
+    }
+  });
+  return (
+    <div className="mt-2 mb-5 rounded-md border border-border bg-card p-3">
+      <textarea
+        value={valor}
+        onChange={(e) => {
+          setValor(e.target.value);
+          const el = e.target;
+          el.style.height = "auto";
+          el.style.height = el.scrollHeight + "px";
+          try {
+            localStorage.setItem(chave, e.target.value);
+          } catch {
+            /* navegacao privada: segue sem salvar */
+          }
+        }}
+        ref={(el) => {
+          if (el) {
+            el.style.height = "auto";
+            el.style.height = el.scrollHeight + "px";
+          }
+        }}
+        rows={1}
+        aria-label="Anote sua resposta depois de ler"
+        placeholder="Anote sua resposta depois de ler..."
+        className="w-full min-h-[1.6em] resize-none overflow-hidden border-0 bg-transparent p-0 text-base leading-relaxed text-foreground outline-none placeholder:text-muted-foreground/60 focus:ring-0"
+      />
+    </div>
+  );
+}
 
 /** Alternância manual Lido / Não lido no rodapé do capítulo. */
 function ReadToggle({
@@ -269,52 +305,55 @@ function ChapterHeader({ chapter }: { chapter: Chapter }) {
 
 function BlockRenderer({
   block,
+  chapterId,
   glossary,
   checked,
   onToggleCheck,
   onOpenGlossary,
 }: {
   block: BookBlock;
+  chapterId: string;
   glossary: GlossaryEntry[];
   checked: Record<string, boolean>;
   onToggleCheck: (id: string, value: boolean) => void;
   onOpenGlossary: (term: string) => void;
 }) {
   switch (block.type) {
-    case "heading":
-      if (isQuestionHeading(block.text)) {
-        if (block.level >= 3) {
-          return (
-            <div
-              id={block.id}
-              className="scroll-mt-24 border-l-4 border-l-primary pt-2 pl-3"
-            >
-              <h3 className="text-[1.15em] font-bold">
+    case "recap":
+      return (
+        <div id={block.id} className="scroll-mt-24">
+          <div className="flex gap-2.5">
+            <span
+              aria-hidden="true"
+              className="mt-[0.35em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-[0.98em] font-medium leading-relaxed text-foreground">
                 <RichText
                   text={block.text}
                   glossary={glossary}
                   onOpenGlossary={onOpenGlossary}
                   boldLead={false}
                 />
-                {QUESTION_BADGE}
-              </h3>
+              </p>
+              <AnswerBox storageKey={block.storageKey || `${chapterId}-${block.id}`} />
             </div>
-          );
-        }
+          </div>
+        </div>
+      );
+    case "heading":
+      if (block.level >= 3 && isQuestionHeading(block.text)) {
         return (
-          <div
-            id={block.id}
-            className="scroll-mt-24 border-t border-border pt-5 first:border-t-0 first:pt-0 border-l-4 border-l-primary pl-3"
-          >
-            <h2 className="text-[1.35em] font-extrabold tracking-tight">
+          <div id={block.id} className="scroll-mt-24 pt-3">
+            <h3 className="text-[1.02em] font-medium text-muted-foreground">
               <RichText
                 text={block.text}
                 glossary={glossary}
                 onOpenGlossary={onOpenGlossary}
                 boldLead={false}
               />
-              {QUESTION_BADGE}
-            </h2>
+            </h3>
+            <AnswerBox storageKey={`${chapterId}-${block.id}`} />
           </div>
         );
       }
@@ -333,7 +372,7 @@ function BlockRenderer({
       return (
         <h2
           id={block.id}
-          className="scroll-mt-24 border-t border-border pt-5 text-[1.35em] font-extrabold tracking-tight first:border-t-0 first:pt-0"
+          className="scroll-mt-24 mt-8 border-l-4 border-l-primary bg-primary/5 py-2 pl-3 pr-2 text-[1.28em] font-extrabold tracking-tight first:mt-0"
         >
           <RichText
             text={block.text}
@@ -465,6 +504,7 @@ function AuthorPage({
           <BlockRenderer
             key={bl.id}
             block={bl}
+            chapterId={chapter.id}
             glossary={glossary}
             checked={{}}
             onToggleCheck={() => {}}

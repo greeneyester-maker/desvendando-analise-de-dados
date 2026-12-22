@@ -618,13 +618,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-1-recap-list",
-          "items": [
-            "1. Qual é a diferença prática entre descrever o tema de uma análise e definir um objetivo real com Grande Ideia? (Veja: “O que você quer que a audiência saiba ou decida ao final?”)",
-            "2. Por que levar toda a análise exploratória para a reunião executiva costuma travar a decisão? (Veja: “Por que separar a investigação dos bastidores da história no palco?”)",
-            "3. Qual limite da Inteligência Artificial faz a conversa humana com stakeholders continuar insubstituível na coleta de contexto? (Veja: “Como a IA acelera essa etapa sem assumir o volante?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-1-recap-1",
+          "text": "Qual é a diferença prática entre descrever o tema de uma análise e definir um objetivo real com Grande Ideia? (Veja: “O que você quer que a audiência saiba ou decida ao final?”)",
+          "storageKey": "capitulo-1-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-1-recap-2",
+          "text": "Por que levar toda a análise exploratória para a reunião executiva costuma travar a decisão? (Veja: “Por que separar a investigação dos bastidores da história no palco?”)",
+          "storageKey": "capitulo-1-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-1-recap-3",
+          "text": "Qual limite da Inteligência Artificial faz a conversa humana com stakeholders continuar insubstituível na coleta de contexto? (Veja: “Como a IA acelera essa etapa sem assumir o volante?”)",
+          "storageKey": "capitulo-1-recap-3"
         },
         {
           "type": "heading",
@@ -989,13 +998,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-2-recap-list",
-          "items": [
-            "1. Como o Modelo Estrela separa o papel das tabelas fato e das tabelas dimensão para evitar retrabalho? (Veja: “Por que organizar os dados antes de abrir qualquer gráfico?”)",
-            "2. Por que mostrar uma tabela detalhada inteira na capa do dashboard costuma atrapalhar o gestor? (Veja: “Quando usar tabela de resumo e quando abrir a tabela detalhada?”)",
-            "3. Em qual situação um gráfico de barras ordenado substitui com vantagem um gráfico de pizza? (Veja: “Por que o gráfico de pizza gera tanta confusão?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-2-recap-1",
+          "text": "Como o Modelo Estrela separa o papel das tabelas fato e das tabelas dimensão para evitar retrabalho? (Veja: “Por que organizar os dados antes de abrir qualquer gráfico?”)",
+          "storageKey": "capitulo-2-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-2-recap-2",
+          "text": "Por que mostrar uma tabela detalhada inteira na capa do dashboard costuma atrapalhar o gestor? (Veja: “Quando usar tabela de resumo e quando abrir a tabela detalhada?”)",
+          "storageKey": "capitulo-2-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-2-recap-3",
+          "text": "Em qual situação um gráfico de barras ordenado substitui com vantagem um gráfico de pizza? (Veja: “Por que o gráfico de pizza gera tanta confusão?”)",
+          "storageKey": "capitulo-2-recap-3"
         },
         {
           "type": "heading",
@@ -1236,13 +1254,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-3-recap-list",
-          "items": [
-            "1. Qual dos três tipos de carga cognitiva de Sweller o analista precisa eliminar ao redesenhar um dashboard? (Veja: “O que cansa a mente de quem olha o seu painel?”)",
-            "2. O que significa aumentar a razão dados-tinta de um gráfico na prática? (Veja: “O que a razão dados-tinta de Tufte manda cortar primeiro?”)",
-            "3. Como os princípios de proximidade e fechamento da Gestalt substituem bordas e caixas pesadas? (Veja: “Como os princípios da Gestalt organizam o que sobrou na tela?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-3-recap-1",
+          "text": "Qual dos três tipos de carga cognitiva de Sweller o analista precisa eliminar ao redesenhar um dashboard? (Veja: “O que cansa a mente de quem olha o seu painel?”)",
+          "storageKey": "capitulo-3-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-3-recap-2",
+          "text": "O que significa aumentar a razão dados-tinta de um gráfico na prática? (Veja: “O que a razão dados-tinta de Tufte manda cortar primeiro?”)",
+          "storageKey": "capitulo-3-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-3-recap-3",
+          "text": "Como os princípios de proximidade e fechamento da Gestalt substituem bordas e caixas pesadas? (Veja: “Como os princípios da Gestalt organizam o que sobrou na tela?”)",
+          "storageKey": "capitulo-3-recap-3"
         },
         {
           "type": "heading",
@@ -1509,13 +1536,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-4-recap-list",
-          "items": [
-            "1. Por que os atributos pré-atentivos reduzem o esforço de leitura antes mesmo da interpretação consciente? (Veja: “Por que o olho percebe certos sinais antes mesmo de ler?”)",
-            "2. Como o uso do cinza como cor base ajuda a destacar o ponto de virada em uma série de 12 meses? (Veja: “Por que o cinza é a cor mais estratégica de um dashboard?”)",
-            "3. Qual é o impacto de trocar um título descritivo por um título conclusivo acompanhado de anotação? (Veja: “Como tamanho, posição e títulos conclusivos aceleram a leitura?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-4-recap-1",
+          "text": "Por que os atributos pré-atentivos reduzem o esforço de leitura antes mesmo da interpretação consciente? (Veja: “Por que o olho percebe certos sinais antes mesmo de ler?”)",
+          "storageKey": "capitulo-4-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-4-recap-2",
+          "text": "Como o uso do cinza como cor base ajuda a destacar o ponto de virada em uma série de 12 meses? (Veja: “Por que o cinza é a cor mais estratégica de um dashboard?”)",
+          "storageKey": "capitulo-4-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-4-recap-3",
+          "text": "Qual é o impacto de trocar um título descritivo por um título conclusivo acompanhado de anotação? (Veja: “Como tamanho, posição e títulos conclusivos aceleram a leitura?”)",
+          "storageKey": "capitulo-4-recap-3"
         },
         {
           "type": "heading",
@@ -1777,13 +1813,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-5-recap-list",
-          "items": [
-            "1. Segundo Dieter Rams, qual costuma ser a verdadeira causa de um dashboard visualmente barulhento? (Veja: “Dieter Rams: por que menos quase sempre entrega mais?”)",
-            "2. Qual é a diferença prática entre affordance, signifier e feedback na interface de um painel? (Veja: “Quais sinais de interface evitam confusão na hora do clique?”)",
-            "3. Por que um cartão exibindo apenas “R$ 1,2 milhão em vendas” falha no princípio do contexto de Stephen Few? (Veja: “Stephen Few: como colocar o essencial em uma única tela?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-5-recap-1",
+          "text": "Segundo Dieter Rams, qual costuma ser a verdadeira causa de um dashboard visualmente barulhento? (Veja: “Dieter Rams: por que menos quase sempre entrega mais?”)",
+          "storageKey": "capitulo-5-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-5-recap-2",
+          "text": "Qual é a diferença prática entre affordance, signifier e feedback na interface de um painel? (Veja: “Quais sinais de interface evitam confusão na hora do clique?”)",
+          "storageKey": "capitulo-5-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-5-recap-3",
+          "text": "Por que um cartão exibindo apenas “R$ 1,2 milhão em vendas” falha no princípio do contexto de Stephen Few? (Veja: “Stephen Few: como colocar o essencial em uma única tela?”)",
+          "storageKey": "capitulo-5-recap-3"
         },
         {
           "type": "heading",
@@ -2083,13 +2128,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-6-recap-list",
-          "items": [
-            "1. Qual é a diferença entre um título descritivo e um título construído como manchete? (Veja: “Como transformar o título em uma manchete que já entrega o insight?”)",
-            "2. Por que o eixo Y deve começar em zero em gráficos de barras, mas pode ser ajustado com cuidado em gráficos de linha? (Veja: “Como configurar eixos e rótulos sem distorcer a leitura?”)",
-            "3. Qual limitação da percepção visual humana exige cautela ao usar gráficos de bolhas? (Veja: “Por que usar gráficos de bolhas com moderação?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-6-recap-1",
+          "text": "Qual é a diferença entre um título descritivo e um título construído como manchete? (Veja: “Como transformar o título em uma manchete que já entrega o insight?”)",
+          "storageKey": "capitulo-6-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-6-recap-2",
+          "text": "Por que o eixo Y deve começar em zero em gráficos de barras, mas pode ser ajustado com cuidado em gráficos de linha? (Veja: “Como configurar eixos e rótulos sem distorcer a leitura?”)",
+          "storageKey": "capitulo-6-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-6-recap-3",
+          "text": "Qual limitação da percepção visual humana exige cautela ao usar gráficos de bolhas? (Veja: “Por que usar gráficos de bolhas com moderação?”)",
+          "storageKey": "capitulo-6-recap-3"
         },
         {
           "type": "heading",
@@ -2404,13 +2458,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-7-recap-list",
-          "items": [
-            "1. Quais são os três elementos que precisam aparecer juntos em uma Grande Ideia? (Veja: “Como destilar sua análise em uma única Grande Ideia?”)",
-            "2. Qual é o papel de cada ato quando você aplica a estrutura de Aristóteles em uma apresentação de negócios? (Veja: “Como aplicar os três atos de Aristóteles em uma reunião de negócio?”)",
-            "3. Como o contraste proposto por Nancy Duarte ajuda a tirar a audiência da zona de conforto? (Veja: “Como usar o contraste de Nancy Duarte para gerar urgência?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-7-recap-1",
+          "text": "Quais são os três elementos que precisam aparecer juntos em uma Grande Ideia? (Veja: “Como destilar sua análise em uma única Grande Ideia?”)",
+          "storageKey": "capitulo-7-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-7-recap-2",
+          "text": "Qual é o papel de cada ato quando você aplica a estrutura de Aristóteles em uma apresentação de negócios? (Veja: “Como aplicar os três atos de Aristóteles em uma reunião de negócio?”)",
+          "storageKey": "capitulo-7-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-7-recap-3",
+          "text": "Como o contraste proposto por Nancy Duarte ajuda a tirar a audiência da zona de conforto? (Veja: “Como usar o contraste de Nancy Duarte para gerar urgência?”)",
+          "storageKey": "capitulo-7-recap-3"
         },
         {
           "type": "heading",
@@ -2745,13 +2808,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-8-recap-list",
-          "items": [
-            "1. Por que uma paleta padronizada não resolve o problema de confiança quando falta consistência lógica entre relatórios? (Veja: “Como garantir consistência lógica com uma única definição por métrica?”)",
-            "2. Como a técnica dos 5 Porquês orienta a passagem do indicador macro para o detalhe operacional em um dashboard? (Veja: “Como a técnica dos 5 Porquês desenha o fluxo de drill-down?”)",
-            "3. Por que usar apenas verde e vermelho para indicar alta e queda compromete a acessibilidade de um painel? (Veja: “Quais cuidados tornam o dashboard acessível para todos?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-8-recap-1",
+          "text": "Por que uma paleta padronizada não resolve o problema de confiança quando falta consistência lógica entre relatórios? (Veja: “Como garantir consistência lógica com uma única definição por métrica?”)",
+          "storageKey": "capitulo-8-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-8-recap-2",
+          "text": "Como a técnica dos 5 Porquês orienta a passagem do indicador macro para o detalhe operacional em um dashboard? (Veja: “Como a técnica dos 5 Porquês desenha o fluxo de drill-down?”)",
+          "storageKey": "capitulo-8-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-8-recap-3",
+          "text": "Por que usar apenas verde e vermelho para indicar alta e queda compromete a acessibilidade de um painel? (Veja: “Quais cuidados tornam o dashboard acessível para todos?”)",
+          "storageKey": "capitulo-8-recap-3"
         },
         {
           "type": "heading",
@@ -3161,13 +3233,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-9-recap-list",
-          "items": [
-            "1. Quais três barreiras costumam impedir que um insight tecnicamente correto vire decisão na empresa? (Veja: “Por que tantos insights corretos morrem sem virar decisão?”)",
-            "2. Por que começar pela conclusão, como propõe a Pirâmide de Minto, funciona melhor em reuniões executivas do que o formato tradicional? (Veja: “Por que começar pela conclusão na Pirâmide de Minto funciona melhor?”)",
-            "3. No caso real do Daily Sales, o que transformou o painel em um produto de dados confiável além da tecnologia? (Veja: “Da minha trajetória: como um PDF de duas páginas virou o Daily Sales?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-9-recap-1",
+          "text": "Quais três barreiras costumam impedir que um insight tecnicamente correto vire decisão na empresa? (Veja: “Por que tantos insights corretos morrem sem virar decisão?”)",
+          "storageKey": "capitulo-9-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-9-recap-2",
+          "text": "Por que começar pela conclusão, como propõe a Pirâmide de Minto, funciona melhor em reuniões executivas do que o formato tradicional? (Veja: “Por que começar pela conclusão na Pirâmide de Minto funciona melhor?”)",
+          "storageKey": "capitulo-9-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-9-recap-3",
+          "text": "No caso real do Daily Sales, o que transformou o painel em um produto de dados confiável além da tecnologia? (Veja: “Da minha trajetória: como um PDF de duas páginas virou o Daily Sales?”)",
+          "storageKey": "capitulo-9-recap-3"
         },
         {
           "type": "heading",
@@ -3789,13 +3870,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-10-recap-list",
-          "items": [
-            "1. Por que a camada semântica se tornou o elo decisivo para evitar respostas fluentes e incorretas em assistentes de BI? (Veja: “Por que a camada semântica virou o ativo mais valioso do analista?”)",
-            "2. Quais são os cinco testes práticos que devem ser feitos antes de levar um número gerado por IA para uma reunião? (Veja: “Quais cinco testes passar antes de confiar em uma resposta da IA?”)",
-            "3. Como graduar a autonomia de um agente de IA conforme o nível de risco da tarefa? (Veja: “Quando um agente de IA passa de responder para agir?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-10-recap-1",
+          "text": "Por que a camada semântica se tornou o elo decisivo para evitar respostas fluentes e incorretas em assistentes de BI? (Veja: “Por que a camada semântica virou o ativo mais valioso do analista?”)",
+          "storageKey": "capitulo-10-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-10-recap-2",
+          "text": "Quais são os cinco testes práticos que devem ser feitos antes de levar um número gerado por IA para uma reunião? (Veja: “Quais cinco testes passar antes de confiar em uma resposta da IA?”)",
+          "storageKey": "capitulo-10-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-10-recap-3",
+          "text": "Como graduar a autonomia de um agente de IA conforme o nível de risco da tarefa? (Veja: “Quando um agente de IA passa de responder para agir?”)",
+          "storageKey": "capitulo-10-recap-3"
         },
         {
           "type": "heading",
@@ -4197,13 +4287,22 @@ export const BOOK: Book = {
           "text": "Como responderia?"
         },
         {
-          "type": "list",
-          "id": "capitulo-11-recap-list",
-          "items": [
-            "1. Quais atividades operacionais da análise de dados a IA já acelera e o que isso muda para quem passa a semana limpando bases? (Veja: “Quanto da preparação de dados já pode sair da sua mão?”)",
-            "2. Por que o julgamento contextual e a formulação de perguntas continuam sendo diferenciais humanos mesmo com ferramentas avançadas de IA? (Veja: “Por que o julgamento contextual continua sendo humano?”)",
-            "3. Como o Perfil T combina profundidade técnica e amplitude de negócio no analista do futuro? (Veja: “O que é o Perfil T e por que a barra horizontal vale tanto?”)"
-          ]
+          "type": "recap",
+          "id": "capitulo-11-recap-1",
+          "text": "Quais atividades operacionais da análise de dados a IA já acelera e o que isso muda para quem passa a semana limpando bases? (Veja: “Quanto da preparação de dados já pode sair da sua mão?”)",
+          "storageKey": "capitulo-11-recap-1"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-11-recap-2",
+          "text": "Por que o julgamento contextual e a formulação de perguntas continuam sendo diferenciais humanos mesmo com ferramentas avançadas de IA? (Veja: “Por que o julgamento contextual continua sendo humano?”)",
+          "storageKey": "capitulo-11-recap-2"
+        },
+        {
+          "type": "recap",
+          "id": "capitulo-11-recap-3",
+          "text": "Como o Perfil T combina profundidade técnica e amplitude de negócio no analista do futuro? (Veja: “O que é o Perfil T e por que a barra horizontal vale tanto?”)",
+          "storageKey": "capitulo-11-recap-3"
         },
         {
           "type": "heading",
