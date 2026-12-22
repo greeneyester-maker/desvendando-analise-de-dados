@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 
-export function useLocalStorage<T>(key: string, initial: T) {
+export function useLocalStorage<T>(key: string, initial: T, legacyKey?: string) {
   const [value, setValue] = useState<T>(() => {
     try {
-      const raw = localStorage.getItem(key);
+      const raw = localStorage.getItem(key) ?? (legacyKey ? localStorage.getItem(legacyKey) : null);
       return raw !== null ? (JSON.parse(raw) as T) : initial;
     } catch {
       return initial;
@@ -24,10 +24,12 @@ export function useLocalStorage<T>(key: string, initial: T) {
 export function useLocalStorageString<T extends string>(
   key: string,
   initial: T | (() => T),
+  legacyKey?: string,
 ) {
   const [value, setValue] = useState<T>(() => {
     try {
-      const stored = localStorage.getItem(key);
+      const stored =
+        localStorage.getItem(key) ?? (legacyKey ? localStorage.getItem(legacyKey) : null);
       if (stored !== null) return stored as T;
     } catch {
       /* ignore */

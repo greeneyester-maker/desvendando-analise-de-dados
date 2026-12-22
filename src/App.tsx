@@ -15,11 +15,11 @@ import { PixModal } from "@/components/book/PixModal";
 
 export default function App() {
   const { theme, toggle } = useTheme();
-  const [fontSize, setFontSize] = useLocalStorageString<FontSize>("book-font-size", "m");
-  const [readIds, setReadIds] = useLocalStorage<string[]>("book-read", []);
-  const [checked, setChecked] = useLocalStorage<Record<string, boolean>>("book-checklists", {});
-  const [collapsed, setCollapsed] = useLocalStorage<boolean>("book-sidebar-collapsed", false);
-  const [lastChapterId, setLastChapterId] = useLocalStorageString<string>("book-last-chapter", "");
+  const [fontSize, setFontSize] = useLocalStorageString<FontSize>("livro1:font-size", "m", "book-font-size");
+  const [readIds, setReadIds] = useLocalStorage<string[]>("livro1:read", [], "book-read");
+  const [checked, setChecked] = useLocalStorage<Record<string, boolean>>("livro1:checklists", {}, "book-checklists");
+  const [collapsed, setCollapsed] = useLocalStorage<boolean>("livro1:sidebar-collapsed", false, "book-sidebar-collapsed");
+  const [lastChapterId, setLastChapterId] = useLocalStorageString<string>("livro1:last-chapter", "", "book-last-chapter");
   const { route, navigate } = useHashRoute();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);

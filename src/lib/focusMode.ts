@@ -4,7 +4,8 @@ import { useSyncExternalStore } from "react";
  * Modo Foco (ocultar ilustracoes) com persistencia em localStorage.
  * Estado global minimalista: evita prop-drilling entre Header e BookFigure.
  */
-const STORAGE_KEY = "livro-modo-foco";
+const STORAGE_KEY = "livro1:modo-foco";
+const LEGACY_STORAGE_KEY = "livro-modo-foco";
 
 let focus = false;
 const listeners = new Set<() => void>();
@@ -12,7 +13,10 @@ const listeners = new Set<() => void>();
 function read(): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === "1";
+    const val =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    return val === "1";
   } catch {
     return false;
   }

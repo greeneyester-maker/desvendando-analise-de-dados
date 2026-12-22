@@ -23,10 +23,17 @@ export const AM_QUESTIONS: { key: string; title: string }[] = [
 
 let values: Record<string, string> = {};
 
+const STORAGE_PREFIX = "livro1:";
+
 function load(): void {
   if (typeof window === "undefined") return;
   try {
-    for (const k of AM_KEYS) values[k] = window.localStorage.getItem(k) ?? "";
+    for (const k of AM_KEYS) {
+      values[k] =
+        window.localStorage.getItem(`${STORAGE_PREFIX}${k}`) ??
+        window.localStorage.getItem(k) ??
+        "";
+    }
   } catch {
     /* armazenamento indisponivel: respostas ficam so na sessao */
   }
@@ -42,7 +49,9 @@ function emit(): void {
 
 function persist(): void {
   try {
-    for (const k of AM_KEYS) window.localStorage.setItem(k, values[k] ?? "");
+    for (const k of AM_KEYS) {
+      window.localStorage.setItem(`${STORAGE_PREFIX}${k}`, values[k] ?? "");
+    }
   } catch {
     /* ignorado */
   }

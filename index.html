@@ -18,7 +18,7 @@
       // Aplica o tema antes do paint para evitar flash
       (function () {
         try {
-          var t = localStorage.getItem("book-theme");
+          var t = localStorage.getItem("livro1:theme") || localStorage.getItem("book-theme");
           if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
             document.documentElement.classList.add("dark");
           }

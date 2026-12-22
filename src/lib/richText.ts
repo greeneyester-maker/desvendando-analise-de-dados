@@ -64,8 +64,8 @@ export function parseRichText(text: string, glossary: GlossaryEntry[]): RichPart
     }
     const raw = m[0];
     const display = raw.replace(/\*$/, "");
-    const lookup = normalizeKey(display.replace(/\)$/, "")).replace(/s$/, "");
-    const entry = map.get(lookup) ?? map.get(normalizeKey(display)) ?? null;
+    const base = normalizeKey(display.replace(/\)$/, ""));
+    const entry = map.get(base) ?? map.get(base.replace(/s$/, "")) ?? map.get(normalizeKey(display)) ?? null;
     parts.push({ kind: "term", value: display, entry });
     last = m.index + raw.length;
   }
